@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Fanverse",
+    "slug": "fanverse",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"]
+  }
+}

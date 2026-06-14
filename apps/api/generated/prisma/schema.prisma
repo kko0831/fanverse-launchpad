@@ -1,0 +1,220 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  FAN
+  ARTIST
+  ADMIN
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+enum PaymentStatus {
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum ReportTargetType {
+  POST
+  COMMENT
+  USER
+}
+
+enum ReportStatus {
+  OPEN
+  CLOSED
+}
+
+enum ModerationActionType {
+  HIDE
+  WARN
+  SUSPEND
+}
+
+model Fandom {
+  id        String           @id @default(cuid())
+  name      String
+  locale    String
+  status    String           @default("active")
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  artists   Artist[]
+  plans     MembershipPlan[]
+  posts     CommunityPost[]
+  messages  ArtistMessage[]
+
+  @@map("fandoms")
+}
+
+model User {
+  id                String             @id @default(cuid())
+  email             String             @unique
+  nickname          String
+  countryCode       String?
+  role              UserRole           @default(FAN)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  posts             CommunityPost[]
+  comments          CommunityComment[]
+  subscriptions     Subscription[]
+  payments          Payment[]
+  reports           Report[]           @relation("ReportReporter")
+  moderationActions ModerationAction[]
+
+  @@map("users")
+}
+
+model Artist {
+  id              String          @id @default(cuid())
+  fandomId        String
+  displayName     String
+  profileImageUrl String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  fandom          Fandom          @relation(fields: [fandomId], references: [id], onDelete: Cascade)
+  messages        ArtistMessage[]
+
+  @@index([fandomId])
+  @@map("artists")
+}
+
+model CommunityPost {
+  id           String             @id @default(cuid())
+  fandomId     String
+  authorUserId String
+  body         String
+  mediaUrls    String[]
+  likeCount    Int                @default(0)
+  commentCount Int                @default(0)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  fandom       Fandom             @relation(fields: [fandomId], references: [id], onDelete: Cascade)
+  author       User               @relation(fields: [authorUserId], references: [id], onDelete: Cascade)
+  comments     CommunityComment[]
+
+  @@index([fandomId, createdAt])
+  @@index([authorUserId])
+  @@map("community_posts")
+}
+
+model CommunityComment {
+  id           String        @id @default(cuid())
+  postId       String
+  authorUserId String
+  body         String
+  createdAt    DateTime      @default(now())
+  post         CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author       User          @relation(fields: [authorUserId], references: [id], onDelete: Cascade)
+
+  @@index([postId, createdAt])
+  @@index([authorUserId])
+  @@map("community_comments")
+}
+
+model ArtistMessage {
+  id       String   @id @default(cuid())
+  fandomId String
+  artistId String
+  title    String
+  body     String
+  sentAt   DateTime @default(now())
+  fandom   Fandom   @relation(fields: [fandomId], references: [id], onDelete: Cascade)
+  artist   Artist   @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@index([fandomId, sentAt])
+  @@index([artistId])
+  @@map("artist_messages")
+}
+
+model MembershipPlan {
+  id            String         @id @default(cuid())
+  fandomId      String
+  name          String
+  priceKRW      Int
+  billingCycle  String         @default("monthly")
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  fandom        Fandom         @relation(fields: [fandomId], references: [id], onDelete: Cascade)
+  subscriptions Subscription[]
+
+  @@index([fandomId])
+  @@map("membership_plans")
+}
+
+model Subscription {
+  id               String             @id @default(cuid())
+  userId           String
+  membershipPlanId String
+  status           SubscriptionStatus @default(ACTIVE)
+  startedAt        DateTime           @default(now())
+  endedAt          DateTime?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  membershipPlan   MembershipPlan     @relation(fields: [membershipPlanId], references: [id], onDelete: Cascade)
+  payments         Payment[]
+
+  @@index([userId, status])
+  @@index([membershipPlanId])
+  @@map("subscriptions")
+}
+
+model Payment {
+  id             String        @id @default(cuid())
+  userId         String
+  subscriptionId String
+  amountKRW      Int
+  provider       String
+  status         PaymentStatus
+  paidAt         DateTime?
+  createdAt      DateTime      @default(now())
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscription   Subscription  @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([subscriptionId])
+  @@map("payments")
+}
+
+model Report {
+  id             String             @id @default(cuid())
+  reporterUserId String
+  targetType     ReportTargetType
+  targetId       String
+  reason         String
+  status         ReportStatus       @default(OPEN)
+  createdAt      DateTime           @default(now())
+  reporter       User               @relation("ReportReporter", fields: [reporterUserId], references: [id], onDelete: Cascade)
+  actions        ModerationAction[]
+
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+  @@map("reports")
+}
+
+model ModerationAction {
+  id          String               @id @default(cuid())
+  reportId    String
+  adminUserId String
+  actionType  ModerationActionType
+  note        String?
+  createdAt   DateTime             @default(now())
+  report      Report               @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  adminUser   User                 @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@index([reportId])
+  @@index([adminUserId])
+  @@map("moderation_actions")
+}

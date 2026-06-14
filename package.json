@@ -1,0 +1,20 @@
+{
+  "name": "fanverse-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@8.9.0",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "dev:web": "pnpm --filter @fanverse/web dev",
+    "dev:admin": "pnpm --filter @fanverse/admin dev",
+    "dev:api": "pnpm --filter @fanverse/api start:dev",
+    "dev:mobile": "pnpm --filter @fanverse/mobile start"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.12",
+    "typescript": "^5.5.4"
+  }
+}
