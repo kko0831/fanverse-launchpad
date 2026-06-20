@@ -1,26 +1,27 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
-import { WeverseShopAdapter } from "./adapters/weverse-shop.adapter";
+import { Inject, Injectable, NotFoundException } from "@nestjs/common";
 import {
   CreateCheckoutLinkInput,
   FetchProductsInput,
   MapWebhookInput,
-  VerifyWebhookInput
+  VerifyWebhookInput,
 } from "./dto/shop-event.dto";
+import { ShopAdapter } from "./shop-adapter.interface";
+import { SHOP_ADAPTERS } from "./shop-adapters.token";
 
 @Injectable()
 export class CommerceAdapterService {
-  private readonly adapters: Record<string, WeverseShopAdapter>;
+  private readonly adapterMap: Record<string, ShopAdapter>;
 
-  constructor(private readonly weverseShopAdapter: WeverseShopAdapter) {
-    this.adapters = {
-      [weverseShopAdapter.provider]: weverseShopAdapter
-    };
+  constructor(@Inject(SHOP_ADAPTERS) adapters: ShopAdapter[]) {
+    this.adapterMap = Object.fromEntries(adapters.map((a) => [a.provider, a]));
   }
 
-  private getAdapter(provider: string) {
-    const adapter = this.adapters[provider];
+  private getAdapter(provider: string): ShopAdapter {
+    const adapter = this.adapterMap[provider];
     if (!adapter) {
-      throw new NotFoundException(`No shop adapter found for provider: ${provider}`);
+      throw new NotFoundException(
+        `No shop adapter found for provider: ${provider}`,
+      );
     }
     return adapter;
   }
@@ -33,7 +34,11 @@ export class CommerceAdapterService {
     return this.getAdapter(provider).createCheckoutLink(input);
   }
 
-  async handleWebhook(provider: string, verifyInput: VerifyWebhookInput, mapInput: MapWebhookInput) {
+  async handleWebhook(
+    provider: string,
+    verifyInput: VerifyWebhookInput,
+    mapInput: MapWebhookInput,
+  ) {
     const adapter = this.getAdapter(provider);
     const verified = await adapter.verifyWebhookSignature(verifyInput);
     if (!verified) {
@@ -44,6 +49,6 @@ export class CommerceAdapterService {
   }
 
   listProviders() {
-    return Object.keys(this.adapters);
+    return Object.keys(this.adapterMap);
   }
 }

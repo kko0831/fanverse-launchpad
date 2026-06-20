@@ -27,6 +27,56 @@ Fanverse MVP 실험과 초기 제품 개발을 위한 모노레포입니다.
 - docs/06_mvp_screens_domain_model.md: MVP 화면/도메인 모델 정의서
 - docs/07_shop_adapter_interface_spec.md: 샵 연동 인터페이스/API 이벤트 스키마
 
+## API 모듈 경계 (메시지/구독)
+- modules/entitlement: 멤버십/아티스트 선택 슬롯/수신 권한 판단
+- modules/chat-write: 아티스트 메시지 작성/발송(수신자 스냅샷 생성)
+- modules/chat-read: 팬 인박스 조회/읽음 처리/안읽음 카운트
+
+실제 생성된 템플릿 파일:
+- apps/api/src/modules/entitlement
+	- entitlement.module.ts
+	- entitlement.controller.ts
+	- entitlement.service.ts
+	- entitlement.repository.ts ✅
+	- dto/select-artist.dto.ts
+	- dto/unselect-artist.dto.ts
+	- dto/entitlement-summary.dto.ts
+- apps/api/src/modules/chat-write
+	- chat-write.module.ts
+	- chat-write.controller.ts
+	- chat-write.service.ts
+	- chat-write.repository.ts ✅
+	- dto/create-artist-message.dto.ts
+	- dto/publish-artist-message.dto.ts
+- apps/api/src/modules/chat-read
+	- chat-read.module.ts
+	- chat-read.controller.ts
+	- chat-read.service.ts
+	- chat-read.repository.ts ✅
+	- dto/list-inbox-query.dto.ts
+	- dto/mark-as-read.dto.ts
+- apps/api/src/prisma.service.ts ✅ (Prisma ORM 통합)
+
+연결 상태:
+- app.module.ts에 EntitlementModule, ChatWriteModule, ChatReadModule import/등록 완료
+- PrismaService 생성 및 모듈별 주입 완료
+- Repository 패턴: Service → Repository → PrismaService 의존성 체인 완성
+- class-validator, class-transformer 의존성 반영 완료
+- TypeScript 타입체크 완료 ✅
+
+초기 엔드포인트:
+- entitlement
+	- GET /entitlement/summary?userId={id}
+	- POST /entitlement/select-artist
+	- DELETE /entitlement/select-artist
+- chat-write
+	- POST /chat-write/messages
+	- POST /chat-write/messages/publish
+- chat-read
+	- GET /chat-read/inbox?userId={id}
+	- PATCH /chat-read/messages/read
+	- GET /chat-read/unread-count?userId={id}
+
 ## 시작하기
 
 ### 1) 의존성 설치

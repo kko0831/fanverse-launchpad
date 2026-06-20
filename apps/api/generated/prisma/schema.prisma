@@ -72,19 +72,22 @@ model User {
   payments          Payment[]
   reports           Report[]           @relation("ReportReporter")
   moderationActions ModerationAction[]
+  artistSelections  ArtistSelection[]
+  messageRecipients MessageRecipient[]
 
   @@map("users")
 }
 
 model Artist {
-  id              String          @id @default(cuid())
+  id              String            @id @default(cuid())
   fandomId        String
   displayName     String
   profileImageUrl String?
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
-  fandom          Fandom          @relation(fields: [fandomId], references: [id], onDelete: Cascade)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  fandom          Fandom            @relation(fields: [fandomId], references: [id], onDelete: Cascade)
   messages        ArtistMessage[]
+  selectedByUsers ArtistSelection[]
 
   @@index([fandomId])
   @@map("artists")
@@ -124,14 +127,15 @@ model CommunityComment {
 }
 
 model ArtistMessage {
-  id       String   @id @default(cuid())
-  fandomId String
-  artistId String
-  title    String
-  body     String
-  sentAt   DateTime @default(now())
-  fandom   Fandom   @relation(fields: [fandomId], references: [id], onDelete: Cascade)
-  artist   Artist   @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  id         String             @id @default(cuid())
+  fandomId   String
+  artistId   String
+  title      String
+  body       String
+  sentAt     DateTime           @default(now())
+  fandom     Fandom             @relation(fields: [fandomId], references: [id], onDelete: Cascade)
+  artist     Artist             @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  recipients MessageRecipient[]
 
   @@index([fandomId, sentAt])
   @@index([artistId])
@@ -217,4 +221,35 @@ model ModerationAction {
   @@index([reportId])
   @@index([adminUserId])
   @@map("moderation_actions")
+}
+
+model ArtistSelection {
+  id         String    @id @default(cuid())
+  userId     String
+  artistId   String
+  active     Boolean   @default(true)
+  selectedAt DateTime  @default(now())
+  endedAt    DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artist     Artist    @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, artistId])
+  @@index([userId, active])
+  @@index([artistId, active])
+  @@map("artist_selections")
+}
+
+model MessageRecipient {
+  id          String        @id @default(cuid())
+  messageId   String
+  userId      String
+  deliveredAt DateTime      @default(now())
+  readAt      DateTime?
+  message     ArtistMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId])
+  @@index([userId, readAt])
+  @@index([messageId])
+  @@map("message_recipients")
 }

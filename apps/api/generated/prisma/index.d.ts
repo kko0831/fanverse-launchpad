@@ -68,6 +68,16 @@ export type Report = $Result.DefaultSelection<Prisma.$ReportPayload>
  * 
  */
 export type ModerationAction = $Result.DefaultSelection<Prisma.$ModerationActionPayload>
+/**
+ * Model ArtistSelection
+ * 
+ */
+export type ArtistSelection = $Result.DefaultSelection<Prisma.$ArtistSelectionPayload>
+/**
+ * Model MessageRecipient
+ * 
+ */
+export type MessageRecipient = $Result.DefaultSelection<Prisma.$MessageRecipientPayload>
 
 /**
  * Enums
@@ -383,6 +393,26 @@ export class PrismaClient<
     * ```
     */
   get moderationAction(): Prisma.ModerationActionDelegate<ExtArgs>;
+
+  /**
+   * `prisma.artistSelection`: Exposes CRUD operations for the **ArtistSelection** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ArtistSelections
+    * const artistSelections = await prisma.artistSelection.findMany()
+    * ```
+    */
+  get artistSelection(): Prisma.ArtistSelectionDelegate<ExtArgs>;
+
+  /**
+   * `prisma.messageRecipient`: Exposes CRUD operations for the **MessageRecipient** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MessageRecipients
+    * const messageRecipients = await prisma.messageRecipient.findMany()
+    * ```
+    */
+  get messageRecipient(): Prisma.MessageRecipientDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -834,7 +864,9 @@ export namespace Prisma {
     Subscription: 'Subscription',
     Payment: 'Payment',
     Report: 'Report',
-    ModerationAction: 'ModerationAction'
+    ModerationAction: 'ModerationAction',
+    ArtistSelection: 'ArtistSelection',
+    MessageRecipient: 'MessageRecipient'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -850,7 +882,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "fandom" | "user" | "artist" | "communityPost" | "communityComment" | "artistMessage" | "membershipPlan" | "subscription" | "payment" | "report" | "moderationAction"
+      modelProps: "fandom" | "user" | "artist" | "communityPost" | "communityComment" | "artistMessage" | "membershipPlan" | "subscription" | "payment" | "report" | "moderationAction" | "artistSelection" | "messageRecipient"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1624,6 +1656,146 @@ export namespace Prisma {
           }
         }
       }
+      ArtistSelection: {
+        payload: Prisma.$ArtistSelectionPayload<ExtArgs>
+        fields: Prisma.ArtistSelectionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ArtistSelectionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArtistSelectionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ArtistSelectionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArtistSelectionPayload>
+          }
+          findFirst: {
+            args: Prisma.ArtistSelectionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArtistSelectionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ArtistSelectionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArtistSelectionPayload>
+          }
+          findMany: {
+            args: Prisma.ArtistSelectionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArtistSelectionPayload>[]
+          }
+          create: {
+            args: Prisma.ArtistSelectionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArtistSelectionPayload>
+          }
+          createMany: {
+            args: Prisma.ArtistSelectionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ArtistSelectionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArtistSelectionPayload>[]
+          }
+          delete: {
+            args: Prisma.ArtistSelectionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArtistSelectionPayload>
+          }
+          update: {
+            args: Prisma.ArtistSelectionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArtistSelectionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ArtistSelectionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ArtistSelectionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ArtistSelectionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArtistSelectionPayload>
+          }
+          aggregate: {
+            args: Prisma.ArtistSelectionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateArtistSelection>
+          }
+          groupBy: {
+            args: Prisma.ArtistSelectionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ArtistSelectionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ArtistSelectionCountArgs<ExtArgs>
+            result: $Utils.Optional<ArtistSelectionCountAggregateOutputType> | number
+          }
+        }
+      }
+      MessageRecipient: {
+        payload: Prisma.$MessageRecipientPayload<ExtArgs>
+        fields: Prisma.MessageRecipientFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MessageRecipientFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessageRecipientPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MessageRecipientFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessageRecipientPayload>
+          }
+          findFirst: {
+            args: Prisma.MessageRecipientFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessageRecipientPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MessageRecipientFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessageRecipientPayload>
+          }
+          findMany: {
+            args: Prisma.MessageRecipientFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessageRecipientPayload>[]
+          }
+          create: {
+            args: Prisma.MessageRecipientCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessageRecipientPayload>
+          }
+          createMany: {
+            args: Prisma.MessageRecipientCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MessageRecipientCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessageRecipientPayload>[]
+          }
+          delete: {
+            args: Prisma.MessageRecipientDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessageRecipientPayload>
+          }
+          update: {
+            args: Prisma.MessageRecipientUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessageRecipientPayload>
+          }
+          deleteMany: {
+            args: Prisma.MessageRecipientDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MessageRecipientUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.MessageRecipientUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessageRecipientPayload>
+          }
+          aggregate: {
+            args: Prisma.MessageRecipientAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMessageRecipient>
+          }
+          groupBy: {
+            args: Prisma.MessageRecipientGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MessageRecipientGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MessageRecipientCountArgs<ExtArgs>
+            result: $Utils.Optional<MessageRecipientCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1849,6 +2021,8 @@ export namespace Prisma {
     payments: number
     reports: number
     moderationActions: number
+    artistSelections: number
+    messageRecipients: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1858,6 +2032,8 @@ export namespace Prisma {
     payments?: boolean | UserCountOutputTypeCountPaymentsArgs
     reports?: boolean | UserCountOutputTypeCountReportsArgs
     moderationActions?: boolean | UserCountOutputTypeCountModerationActionsArgs
+    artistSelections?: boolean | UserCountOutputTypeCountArtistSelectionsArgs
+    messageRecipients?: boolean | UserCountOutputTypeCountMessageRecipientsArgs
   }
 
   // Custom InputTypes
@@ -1913,6 +2089,20 @@ export namespace Prisma {
     where?: ModerationActionWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountArtistSelectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArtistSelectionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountMessageRecipientsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MessageRecipientWhereInput
+  }
+
 
   /**
    * Count Type ArtistCountOutputType
@@ -1920,10 +2110,12 @@ export namespace Prisma {
 
   export type ArtistCountOutputType = {
     messages: number
+    selectedByUsers: number
   }
 
   export type ArtistCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     messages?: boolean | ArtistCountOutputTypeCountMessagesArgs
+    selectedByUsers?: boolean | ArtistCountOutputTypeCountSelectedByUsersArgs
   }
 
   // Custom InputTypes
@@ -1942,6 +2134,13 @@ export namespace Prisma {
    */
   export type ArtistCountOutputTypeCountMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ArtistMessageWhereInput
+  }
+
+  /**
+   * ArtistCountOutputType without action
+   */
+  export type ArtistCountOutputTypeCountSelectedByUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArtistSelectionWhereInput
   }
 
 
@@ -1973,6 +2172,37 @@ export namespace Prisma {
    */
   export type CommunityPostCountOutputTypeCountCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CommunityCommentWhereInput
+  }
+
+
+  /**
+   * Count Type ArtistMessageCountOutputType
+   */
+
+  export type ArtistMessageCountOutputType = {
+    recipients: number
+  }
+
+  export type ArtistMessageCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    recipients?: boolean | ArtistMessageCountOutputTypeCountRecipientsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ArtistMessageCountOutputType without action
+   */
+  export type ArtistMessageCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistMessageCountOutputType
+     */
+    select?: ArtistMessageCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ArtistMessageCountOutputType without action
+   */
+  export type ArtistMessageCountOutputTypeCountRecipientsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MessageRecipientWhereInput
   }
 
 
@@ -3291,6 +3521,8 @@ export namespace Prisma {
     payments?: boolean | User$paymentsArgs<ExtArgs>
     reports?: boolean | User$reportsArgs<ExtArgs>
     moderationActions?: boolean | User$moderationActionsArgs<ExtArgs>
+    artistSelections?: boolean | User$artistSelectionsArgs<ExtArgs>
+    messageRecipients?: boolean | User$messageRecipientsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -3321,6 +3553,8 @@ export namespace Prisma {
     payments?: boolean | User$paymentsArgs<ExtArgs>
     reports?: boolean | User$reportsArgs<ExtArgs>
     moderationActions?: boolean | User$moderationActionsArgs<ExtArgs>
+    artistSelections?: boolean | User$artistSelectionsArgs<ExtArgs>
+    messageRecipients?: boolean | User$messageRecipientsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -3334,6 +3568,8 @@ export namespace Prisma {
       payments: Prisma.$PaymentPayload<ExtArgs>[]
       reports: Prisma.$ReportPayload<ExtArgs>[]
       moderationActions: Prisma.$ModerationActionPayload<ExtArgs>[]
+      artistSelections: Prisma.$ArtistSelectionPayload<ExtArgs>[]
+      messageRecipients: Prisma.$MessageRecipientPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3713,6 +3949,8 @@ export namespace Prisma {
     payments<T extends User$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, User$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany"> | Null>
     reports<T extends User$reportsArgs<ExtArgs> = {}>(args?: Subset<T, User$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReportPayload<ExtArgs>, T, "findMany"> | Null>
     moderationActions<T extends User$moderationActionsArgs<ExtArgs> = {}>(args?: Subset<T, User$moderationActionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "findMany"> | Null>
+    artistSelections<T extends User$artistSelectionsArgs<ExtArgs> = {}>(args?: Subset<T, User$artistSelectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArtistSelectionPayload<ExtArgs>, T, "findMany"> | Null>
+    messageRecipients<T extends User$messageRecipientsArgs<ExtArgs> = {}>(args?: Subset<T, User$messageRecipientsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessageRecipientPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4183,6 +4421,46 @@ export namespace Prisma {
   }
 
   /**
+   * User.artistSelections
+   */
+  export type User$artistSelectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionInclude<ExtArgs> | null
+    where?: ArtistSelectionWhereInput
+    orderBy?: ArtistSelectionOrderByWithRelationInput | ArtistSelectionOrderByWithRelationInput[]
+    cursor?: ArtistSelectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArtistSelectionScalarFieldEnum | ArtistSelectionScalarFieldEnum[]
+  }
+
+  /**
+   * User.messageRecipients
+   */
+  export type User$messageRecipientsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientInclude<ExtArgs> | null
+    where?: MessageRecipientWhereInput
+    orderBy?: MessageRecipientOrderByWithRelationInput | MessageRecipientOrderByWithRelationInput[]
+    cursor?: MessageRecipientWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MessageRecipientScalarFieldEnum | MessageRecipientScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4371,6 +4649,7 @@ export namespace Prisma {
     updatedAt?: boolean
     fandom?: boolean | FandomDefaultArgs<ExtArgs>
     messages?: boolean | Artist$messagesArgs<ExtArgs>
+    selectedByUsers?: boolean | Artist$selectedByUsersArgs<ExtArgs>
     _count?: boolean | ArtistCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["artist"]>
 
@@ -4396,6 +4675,7 @@ export namespace Prisma {
   export type ArtistInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     fandom?: boolean | FandomDefaultArgs<ExtArgs>
     messages?: boolean | Artist$messagesArgs<ExtArgs>
+    selectedByUsers?: boolean | Artist$selectedByUsersArgs<ExtArgs>
     _count?: boolean | ArtistCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ArtistIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4407,6 +4687,7 @@ export namespace Prisma {
     objects: {
       fandom: Prisma.$FandomPayload<ExtArgs>
       messages: Prisma.$ArtistMessagePayload<ExtArgs>[]
+      selectedByUsers: Prisma.$ArtistSelectionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4781,6 +5062,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     fandom<T extends FandomDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FandomDefaultArgs<ExtArgs>>): Prisma__FandomClient<$Result.GetResult<Prisma.$FandomPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     messages<T extends Artist$messagesArgs<ExtArgs> = {}>(args?: Subset<T, Artist$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArtistMessagePayload<ExtArgs>, T, "findMany"> | Null>
+    selectedByUsers<T extends Artist$selectedByUsersArgs<ExtArgs> = {}>(args?: Subset<T, Artist$selectedByUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArtistSelectionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5151,6 +5433,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ArtistMessageScalarFieldEnum | ArtistMessageScalarFieldEnum[]
+  }
+
+  /**
+   * Artist.selectedByUsers
+   */
+  export type Artist$selectedByUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionInclude<ExtArgs> | null
+    where?: ArtistSelectionWhereInput
+    orderBy?: ArtistSelectionOrderByWithRelationInput | ArtistSelectionOrderByWithRelationInput[]
+    cursor?: ArtistSelectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArtistSelectionScalarFieldEnum | ArtistSelectionScalarFieldEnum[]
   }
 
   /**
@@ -7328,6 +7630,8 @@ export namespace Prisma {
     sentAt?: boolean
     fandom?: boolean | FandomDefaultArgs<ExtArgs>
     artist?: boolean | ArtistDefaultArgs<ExtArgs>
+    recipients?: boolean | ArtistMessage$recipientsArgs<ExtArgs>
+    _count?: boolean | ArtistMessageCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["artistMessage"]>
 
   export type ArtistMessageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -7353,6 +7657,8 @@ export namespace Prisma {
   export type ArtistMessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     fandom?: boolean | FandomDefaultArgs<ExtArgs>
     artist?: boolean | ArtistDefaultArgs<ExtArgs>
+    recipients?: boolean | ArtistMessage$recipientsArgs<ExtArgs>
+    _count?: boolean | ArtistMessageCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ArtistMessageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     fandom?: boolean | FandomDefaultArgs<ExtArgs>
@@ -7364,6 +7670,7 @@ export namespace Prisma {
     objects: {
       fandom: Prisma.$FandomPayload<ExtArgs>
       artist: Prisma.$ArtistPayload<ExtArgs>
+      recipients: Prisma.$MessageRecipientPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7738,6 +8045,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     fandom<T extends FandomDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FandomDefaultArgs<ExtArgs>>): Prisma__FandomClient<$Result.GetResult<Prisma.$FandomPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     artist<T extends ArtistDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArtistDefaultArgs<ExtArgs>>): Prisma__ArtistClient<$Result.GetResult<Prisma.$ArtistPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    recipients<T extends ArtistMessage$recipientsArgs<ExtArgs> = {}>(args?: Subset<T, ArtistMessage$recipientsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessageRecipientPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8088,6 +8396,26 @@ export namespace Prisma {
      * Filter which ArtistMessages to delete
      */
     where?: ArtistMessageWhereInput
+  }
+
+  /**
+   * ArtistMessage.recipients
+   */
+  export type ArtistMessage$recipientsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientInclude<ExtArgs> | null
+    where?: MessageRecipientWhereInput
+    orderBy?: MessageRecipientOrderByWithRelationInput | MessageRecipientOrderByWithRelationInput[]
+    cursor?: MessageRecipientWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MessageRecipientScalarFieldEnum | MessageRecipientScalarFieldEnum[]
   }
 
   /**
@@ -13067,6 +13395,1896 @@ export namespace Prisma {
 
 
   /**
+   * Model ArtistSelection
+   */
+
+  export type AggregateArtistSelection = {
+    _count: ArtistSelectionCountAggregateOutputType | null
+    _min: ArtistSelectionMinAggregateOutputType | null
+    _max: ArtistSelectionMaxAggregateOutputType | null
+  }
+
+  export type ArtistSelectionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    artistId: string | null
+    active: boolean | null
+    selectedAt: Date | null
+    endedAt: Date | null
+  }
+
+  export type ArtistSelectionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    artistId: string | null
+    active: boolean | null
+    selectedAt: Date | null
+    endedAt: Date | null
+  }
+
+  export type ArtistSelectionCountAggregateOutputType = {
+    id: number
+    userId: number
+    artistId: number
+    active: number
+    selectedAt: number
+    endedAt: number
+    _all: number
+  }
+
+
+  export type ArtistSelectionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    artistId?: true
+    active?: true
+    selectedAt?: true
+    endedAt?: true
+  }
+
+  export type ArtistSelectionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    artistId?: true
+    active?: true
+    selectedAt?: true
+    endedAt?: true
+  }
+
+  export type ArtistSelectionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    artistId?: true
+    active?: true
+    selectedAt?: true
+    endedAt?: true
+    _all?: true
+  }
+
+  export type ArtistSelectionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArtistSelection to aggregate.
+     */
+    where?: ArtistSelectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArtistSelections to fetch.
+     */
+    orderBy?: ArtistSelectionOrderByWithRelationInput | ArtistSelectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ArtistSelectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArtistSelections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArtistSelections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ArtistSelections
+    **/
+    _count?: true | ArtistSelectionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ArtistSelectionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ArtistSelectionMaxAggregateInputType
+  }
+
+  export type GetArtistSelectionAggregateType<T extends ArtistSelectionAggregateArgs> = {
+        [P in keyof T & keyof AggregateArtistSelection]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateArtistSelection[P]>
+      : GetScalarType<T[P], AggregateArtistSelection[P]>
+  }
+
+
+
+
+  export type ArtistSelectionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArtistSelectionWhereInput
+    orderBy?: ArtistSelectionOrderByWithAggregationInput | ArtistSelectionOrderByWithAggregationInput[]
+    by: ArtistSelectionScalarFieldEnum[] | ArtistSelectionScalarFieldEnum
+    having?: ArtistSelectionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ArtistSelectionCountAggregateInputType | true
+    _min?: ArtistSelectionMinAggregateInputType
+    _max?: ArtistSelectionMaxAggregateInputType
+  }
+
+  export type ArtistSelectionGroupByOutputType = {
+    id: string
+    userId: string
+    artistId: string
+    active: boolean
+    selectedAt: Date
+    endedAt: Date | null
+    _count: ArtistSelectionCountAggregateOutputType | null
+    _min: ArtistSelectionMinAggregateOutputType | null
+    _max: ArtistSelectionMaxAggregateOutputType | null
+  }
+
+  type GetArtistSelectionGroupByPayload<T extends ArtistSelectionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ArtistSelectionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ArtistSelectionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ArtistSelectionGroupByOutputType[P]>
+            : GetScalarType<T[P], ArtistSelectionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ArtistSelectionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    artistId?: boolean
+    active?: boolean
+    selectedAt?: boolean
+    endedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    artist?: boolean | ArtistDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["artistSelection"]>
+
+  export type ArtistSelectionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    artistId?: boolean
+    active?: boolean
+    selectedAt?: boolean
+    endedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    artist?: boolean | ArtistDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["artistSelection"]>
+
+  export type ArtistSelectionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    artistId?: boolean
+    active?: boolean
+    selectedAt?: boolean
+    endedAt?: boolean
+  }
+
+  export type ArtistSelectionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    artist?: boolean | ArtistDefaultArgs<ExtArgs>
+  }
+  export type ArtistSelectionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    artist?: boolean | ArtistDefaultArgs<ExtArgs>
+  }
+
+  export type $ArtistSelectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ArtistSelection"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      artist: Prisma.$ArtistPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      artistId: string
+      active: boolean
+      selectedAt: Date
+      endedAt: Date | null
+    }, ExtArgs["result"]["artistSelection"]>
+    composites: {}
+  }
+
+  type ArtistSelectionGetPayload<S extends boolean | null | undefined | ArtistSelectionDefaultArgs> = $Result.GetResult<Prisma.$ArtistSelectionPayload, S>
+
+  type ArtistSelectionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ArtistSelectionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ArtistSelectionCountAggregateInputType | true
+    }
+
+  export interface ArtistSelectionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ArtistSelection'], meta: { name: 'ArtistSelection' } }
+    /**
+     * Find zero or one ArtistSelection that matches the filter.
+     * @param {ArtistSelectionFindUniqueArgs} args - Arguments to find a ArtistSelection
+     * @example
+     * // Get one ArtistSelection
+     * const artistSelection = await prisma.artistSelection.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ArtistSelectionFindUniqueArgs>(args: SelectSubset<T, ArtistSelectionFindUniqueArgs<ExtArgs>>): Prisma__ArtistSelectionClient<$Result.GetResult<Prisma.$ArtistSelectionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one ArtistSelection that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {ArtistSelectionFindUniqueOrThrowArgs} args - Arguments to find a ArtistSelection
+     * @example
+     * // Get one ArtistSelection
+     * const artistSelection = await prisma.artistSelection.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ArtistSelectionFindUniqueOrThrowArgs>(args: SelectSubset<T, ArtistSelectionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ArtistSelectionClient<$Result.GetResult<Prisma.$ArtistSelectionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first ArtistSelection that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArtistSelectionFindFirstArgs} args - Arguments to find a ArtistSelection
+     * @example
+     * // Get one ArtistSelection
+     * const artistSelection = await prisma.artistSelection.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ArtistSelectionFindFirstArgs>(args?: SelectSubset<T, ArtistSelectionFindFirstArgs<ExtArgs>>): Prisma__ArtistSelectionClient<$Result.GetResult<Prisma.$ArtistSelectionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first ArtistSelection that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArtistSelectionFindFirstOrThrowArgs} args - Arguments to find a ArtistSelection
+     * @example
+     * // Get one ArtistSelection
+     * const artistSelection = await prisma.artistSelection.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ArtistSelectionFindFirstOrThrowArgs>(args?: SelectSubset<T, ArtistSelectionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ArtistSelectionClient<$Result.GetResult<Prisma.$ArtistSelectionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more ArtistSelections that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArtistSelectionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ArtistSelections
+     * const artistSelections = await prisma.artistSelection.findMany()
+     * 
+     * // Get first 10 ArtistSelections
+     * const artistSelections = await prisma.artistSelection.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const artistSelectionWithIdOnly = await prisma.artistSelection.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ArtistSelectionFindManyArgs>(args?: SelectSubset<T, ArtistSelectionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArtistSelectionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a ArtistSelection.
+     * @param {ArtistSelectionCreateArgs} args - Arguments to create a ArtistSelection.
+     * @example
+     * // Create one ArtistSelection
+     * const ArtistSelection = await prisma.artistSelection.create({
+     *   data: {
+     *     // ... data to create a ArtistSelection
+     *   }
+     * })
+     * 
+     */
+    create<T extends ArtistSelectionCreateArgs>(args: SelectSubset<T, ArtistSelectionCreateArgs<ExtArgs>>): Prisma__ArtistSelectionClient<$Result.GetResult<Prisma.$ArtistSelectionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many ArtistSelections.
+     * @param {ArtistSelectionCreateManyArgs} args - Arguments to create many ArtistSelections.
+     * @example
+     * // Create many ArtistSelections
+     * const artistSelection = await prisma.artistSelection.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ArtistSelectionCreateManyArgs>(args?: SelectSubset<T, ArtistSelectionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ArtistSelections and returns the data saved in the database.
+     * @param {ArtistSelectionCreateManyAndReturnArgs} args - Arguments to create many ArtistSelections.
+     * @example
+     * // Create many ArtistSelections
+     * const artistSelection = await prisma.artistSelection.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ArtistSelections and only return the `id`
+     * const artistSelectionWithIdOnly = await prisma.artistSelection.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ArtistSelectionCreateManyAndReturnArgs>(args?: SelectSubset<T, ArtistSelectionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArtistSelectionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a ArtistSelection.
+     * @param {ArtistSelectionDeleteArgs} args - Arguments to delete one ArtistSelection.
+     * @example
+     * // Delete one ArtistSelection
+     * const ArtistSelection = await prisma.artistSelection.delete({
+     *   where: {
+     *     // ... filter to delete one ArtistSelection
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ArtistSelectionDeleteArgs>(args: SelectSubset<T, ArtistSelectionDeleteArgs<ExtArgs>>): Prisma__ArtistSelectionClient<$Result.GetResult<Prisma.$ArtistSelectionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one ArtistSelection.
+     * @param {ArtistSelectionUpdateArgs} args - Arguments to update one ArtistSelection.
+     * @example
+     * // Update one ArtistSelection
+     * const artistSelection = await prisma.artistSelection.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ArtistSelectionUpdateArgs>(args: SelectSubset<T, ArtistSelectionUpdateArgs<ExtArgs>>): Prisma__ArtistSelectionClient<$Result.GetResult<Prisma.$ArtistSelectionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more ArtistSelections.
+     * @param {ArtistSelectionDeleteManyArgs} args - Arguments to filter ArtistSelections to delete.
+     * @example
+     * // Delete a few ArtistSelections
+     * const { count } = await prisma.artistSelection.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ArtistSelectionDeleteManyArgs>(args?: SelectSubset<T, ArtistSelectionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArtistSelections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArtistSelectionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ArtistSelections
+     * const artistSelection = await prisma.artistSelection.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ArtistSelectionUpdateManyArgs>(args: SelectSubset<T, ArtistSelectionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ArtistSelection.
+     * @param {ArtistSelectionUpsertArgs} args - Arguments to update or create a ArtistSelection.
+     * @example
+     * // Update or create a ArtistSelection
+     * const artistSelection = await prisma.artistSelection.upsert({
+     *   create: {
+     *     // ... data to create a ArtistSelection
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ArtistSelection we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ArtistSelectionUpsertArgs>(args: SelectSubset<T, ArtistSelectionUpsertArgs<ExtArgs>>): Prisma__ArtistSelectionClient<$Result.GetResult<Prisma.$ArtistSelectionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of ArtistSelections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArtistSelectionCountArgs} args - Arguments to filter ArtistSelections to count.
+     * @example
+     * // Count the number of ArtistSelections
+     * const count = await prisma.artistSelection.count({
+     *   where: {
+     *     // ... the filter for the ArtistSelections we want to count
+     *   }
+     * })
+    **/
+    count<T extends ArtistSelectionCountArgs>(
+      args?: Subset<T, ArtistSelectionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ArtistSelectionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ArtistSelection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArtistSelectionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ArtistSelectionAggregateArgs>(args: Subset<T, ArtistSelectionAggregateArgs>): Prisma.PrismaPromise<GetArtistSelectionAggregateType<T>>
+
+    /**
+     * Group by ArtistSelection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArtistSelectionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ArtistSelectionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ArtistSelectionGroupByArgs['orderBy'] }
+        : { orderBy?: ArtistSelectionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ArtistSelectionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetArtistSelectionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ArtistSelection model
+   */
+  readonly fields: ArtistSelectionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ArtistSelection.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ArtistSelectionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    artist<T extends ArtistDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArtistDefaultArgs<ExtArgs>>): Prisma__ArtistClient<$Result.GetResult<Prisma.$ArtistPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ArtistSelection model
+   */ 
+  interface ArtistSelectionFieldRefs {
+    readonly id: FieldRef<"ArtistSelection", 'String'>
+    readonly userId: FieldRef<"ArtistSelection", 'String'>
+    readonly artistId: FieldRef<"ArtistSelection", 'String'>
+    readonly active: FieldRef<"ArtistSelection", 'Boolean'>
+    readonly selectedAt: FieldRef<"ArtistSelection", 'DateTime'>
+    readonly endedAt: FieldRef<"ArtistSelection", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ArtistSelection findUnique
+   */
+  export type ArtistSelectionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionInclude<ExtArgs> | null
+    /**
+     * Filter, which ArtistSelection to fetch.
+     */
+    where: ArtistSelectionWhereUniqueInput
+  }
+
+  /**
+   * ArtistSelection findUniqueOrThrow
+   */
+  export type ArtistSelectionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionInclude<ExtArgs> | null
+    /**
+     * Filter, which ArtistSelection to fetch.
+     */
+    where: ArtistSelectionWhereUniqueInput
+  }
+
+  /**
+   * ArtistSelection findFirst
+   */
+  export type ArtistSelectionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionInclude<ExtArgs> | null
+    /**
+     * Filter, which ArtistSelection to fetch.
+     */
+    where?: ArtistSelectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArtistSelections to fetch.
+     */
+    orderBy?: ArtistSelectionOrderByWithRelationInput | ArtistSelectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArtistSelections.
+     */
+    cursor?: ArtistSelectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArtistSelections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArtistSelections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArtistSelections.
+     */
+    distinct?: ArtistSelectionScalarFieldEnum | ArtistSelectionScalarFieldEnum[]
+  }
+
+  /**
+   * ArtistSelection findFirstOrThrow
+   */
+  export type ArtistSelectionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionInclude<ExtArgs> | null
+    /**
+     * Filter, which ArtistSelection to fetch.
+     */
+    where?: ArtistSelectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArtistSelections to fetch.
+     */
+    orderBy?: ArtistSelectionOrderByWithRelationInput | ArtistSelectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArtistSelections.
+     */
+    cursor?: ArtistSelectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArtistSelections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArtistSelections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArtistSelections.
+     */
+    distinct?: ArtistSelectionScalarFieldEnum | ArtistSelectionScalarFieldEnum[]
+  }
+
+  /**
+   * ArtistSelection findMany
+   */
+  export type ArtistSelectionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionInclude<ExtArgs> | null
+    /**
+     * Filter, which ArtistSelections to fetch.
+     */
+    where?: ArtistSelectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArtistSelections to fetch.
+     */
+    orderBy?: ArtistSelectionOrderByWithRelationInput | ArtistSelectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ArtistSelections.
+     */
+    cursor?: ArtistSelectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArtistSelections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArtistSelections.
+     */
+    skip?: number
+    distinct?: ArtistSelectionScalarFieldEnum | ArtistSelectionScalarFieldEnum[]
+  }
+
+  /**
+   * ArtistSelection create
+   */
+  export type ArtistSelectionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ArtistSelection.
+     */
+    data: XOR<ArtistSelectionCreateInput, ArtistSelectionUncheckedCreateInput>
+  }
+
+  /**
+   * ArtistSelection createMany
+   */
+  export type ArtistSelectionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ArtistSelections.
+     */
+    data: ArtistSelectionCreateManyInput | ArtistSelectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ArtistSelection createManyAndReturn
+   */
+  export type ArtistSelectionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many ArtistSelections.
+     */
+    data: ArtistSelectionCreateManyInput | ArtistSelectionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArtistSelection update
+   */
+  export type ArtistSelectionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ArtistSelection.
+     */
+    data: XOR<ArtistSelectionUpdateInput, ArtistSelectionUncheckedUpdateInput>
+    /**
+     * Choose, which ArtistSelection to update.
+     */
+    where: ArtistSelectionWhereUniqueInput
+  }
+
+  /**
+   * ArtistSelection updateMany
+   */
+  export type ArtistSelectionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ArtistSelections.
+     */
+    data: XOR<ArtistSelectionUpdateManyMutationInput, ArtistSelectionUncheckedUpdateManyInput>
+    /**
+     * Filter which ArtistSelections to update
+     */
+    where?: ArtistSelectionWhereInput
+  }
+
+  /**
+   * ArtistSelection upsert
+   */
+  export type ArtistSelectionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ArtistSelection to update in case it exists.
+     */
+    where: ArtistSelectionWhereUniqueInput
+    /**
+     * In case the ArtistSelection found by the `where` argument doesn't exist, create a new ArtistSelection with this data.
+     */
+    create: XOR<ArtistSelectionCreateInput, ArtistSelectionUncheckedCreateInput>
+    /**
+     * In case the ArtistSelection was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ArtistSelectionUpdateInput, ArtistSelectionUncheckedUpdateInput>
+  }
+
+  /**
+   * ArtistSelection delete
+   */
+  export type ArtistSelectionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionInclude<ExtArgs> | null
+    /**
+     * Filter which ArtistSelection to delete.
+     */
+    where: ArtistSelectionWhereUniqueInput
+  }
+
+  /**
+   * ArtistSelection deleteMany
+   */
+  export type ArtistSelectionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArtistSelections to delete
+     */
+    where?: ArtistSelectionWhereInput
+  }
+
+  /**
+   * ArtistSelection without action
+   */
+  export type ArtistSelectionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArtistSelection
+     */
+    select?: ArtistSelectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArtistSelectionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MessageRecipient
+   */
+
+  export type AggregateMessageRecipient = {
+    _count: MessageRecipientCountAggregateOutputType | null
+    _min: MessageRecipientMinAggregateOutputType | null
+    _max: MessageRecipientMaxAggregateOutputType | null
+  }
+
+  export type MessageRecipientMinAggregateOutputType = {
+    id: string | null
+    messageId: string | null
+    userId: string | null
+    deliveredAt: Date | null
+    readAt: Date | null
+  }
+
+  export type MessageRecipientMaxAggregateOutputType = {
+    id: string | null
+    messageId: string | null
+    userId: string | null
+    deliveredAt: Date | null
+    readAt: Date | null
+  }
+
+  export type MessageRecipientCountAggregateOutputType = {
+    id: number
+    messageId: number
+    userId: number
+    deliveredAt: number
+    readAt: number
+    _all: number
+  }
+
+
+  export type MessageRecipientMinAggregateInputType = {
+    id?: true
+    messageId?: true
+    userId?: true
+    deliveredAt?: true
+    readAt?: true
+  }
+
+  export type MessageRecipientMaxAggregateInputType = {
+    id?: true
+    messageId?: true
+    userId?: true
+    deliveredAt?: true
+    readAt?: true
+  }
+
+  export type MessageRecipientCountAggregateInputType = {
+    id?: true
+    messageId?: true
+    userId?: true
+    deliveredAt?: true
+    readAt?: true
+    _all?: true
+  }
+
+  export type MessageRecipientAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MessageRecipient to aggregate.
+     */
+    where?: MessageRecipientWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MessageRecipients to fetch.
+     */
+    orderBy?: MessageRecipientOrderByWithRelationInput | MessageRecipientOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MessageRecipientWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MessageRecipients from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MessageRecipients.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MessageRecipients
+    **/
+    _count?: true | MessageRecipientCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MessageRecipientMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MessageRecipientMaxAggregateInputType
+  }
+
+  export type GetMessageRecipientAggregateType<T extends MessageRecipientAggregateArgs> = {
+        [P in keyof T & keyof AggregateMessageRecipient]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMessageRecipient[P]>
+      : GetScalarType<T[P], AggregateMessageRecipient[P]>
+  }
+
+
+
+
+  export type MessageRecipientGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MessageRecipientWhereInput
+    orderBy?: MessageRecipientOrderByWithAggregationInput | MessageRecipientOrderByWithAggregationInput[]
+    by: MessageRecipientScalarFieldEnum[] | MessageRecipientScalarFieldEnum
+    having?: MessageRecipientScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MessageRecipientCountAggregateInputType | true
+    _min?: MessageRecipientMinAggregateInputType
+    _max?: MessageRecipientMaxAggregateInputType
+  }
+
+  export type MessageRecipientGroupByOutputType = {
+    id: string
+    messageId: string
+    userId: string
+    deliveredAt: Date
+    readAt: Date | null
+    _count: MessageRecipientCountAggregateOutputType | null
+    _min: MessageRecipientMinAggregateOutputType | null
+    _max: MessageRecipientMaxAggregateOutputType | null
+  }
+
+  type GetMessageRecipientGroupByPayload<T extends MessageRecipientGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MessageRecipientGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MessageRecipientGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MessageRecipientGroupByOutputType[P]>
+            : GetScalarType<T[P], MessageRecipientGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MessageRecipientSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    messageId?: boolean
+    userId?: boolean
+    deliveredAt?: boolean
+    readAt?: boolean
+    message?: boolean | ArtistMessageDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["messageRecipient"]>
+
+  export type MessageRecipientSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    messageId?: boolean
+    userId?: boolean
+    deliveredAt?: boolean
+    readAt?: boolean
+    message?: boolean | ArtistMessageDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["messageRecipient"]>
+
+  export type MessageRecipientSelectScalar = {
+    id?: boolean
+    messageId?: boolean
+    userId?: boolean
+    deliveredAt?: boolean
+    readAt?: boolean
+  }
+
+  export type MessageRecipientInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    message?: boolean | ArtistMessageDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type MessageRecipientIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    message?: boolean | ArtistMessageDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $MessageRecipientPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MessageRecipient"
+    objects: {
+      message: Prisma.$ArtistMessagePayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      messageId: string
+      userId: string
+      deliveredAt: Date
+      readAt: Date | null
+    }, ExtArgs["result"]["messageRecipient"]>
+    composites: {}
+  }
+
+  type MessageRecipientGetPayload<S extends boolean | null | undefined | MessageRecipientDefaultArgs> = $Result.GetResult<Prisma.$MessageRecipientPayload, S>
+
+  type MessageRecipientCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<MessageRecipientFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: MessageRecipientCountAggregateInputType | true
+    }
+
+  export interface MessageRecipientDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MessageRecipient'], meta: { name: 'MessageRecipient' } }
+    /**
+     * Find zero or one MessageRecipient that matches the filter.
+     * @param {MessageRecipientFindUniqueArgs} args - Arguments to find a MessageRecipient
+     * @example
+     * // Get one MessageRecipient
+     * const messageRecipient = await prisma.messageRecipient.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MessageRecipientFindUniqueArgs>(args: SelectSubset<T, MessageRecipientFindUniqueArgs<ExtArgs>>): Prisma__MessageRecipientClient<$Result.GetResult<Prisma.$MessageRecipientPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one MessageRecipient that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {MessageRecipientFindUniqueOrThrowArgs} args - Arguments to find a MessageRecipient
+     * @example
+     * // Get one MessageRecipient
+     * const messageRecipient = await prisma.messageRecipient.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MessageRecipientFindUniqueOrThrowArgs>(args: SelectSubset<T, MessageRecipientFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MessageRecipientClient<$Result.GetResult<Prisma.$MessageRecipientPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first MessageRecipient that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageRecipientFindFirstArgs} args - Arguments to find a MessageRecipient
+     * @example
+     * // Get one MessageRecipient
+     * const messageRecipient = await prisma.messageRecipient.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MessageRecipientFindFirstArgs>(args?: SelectSubset<T, MessageRecipientFindFirstArgs<ExtArgs>>): Prisma__MessageRecipientClient<$Result.GetResult<Prisma.$MessageRecipientPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first MessageRecipient that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageRecipientFindFirstOrThrowArgs} args - Arguments to find a MessageRecipient
+     * @example
+     * // Get one MessageRecipient
+     * const messageRecipient = await prisma.messageRecipient.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MessageRecipientFindFirstOrThrowArgs>(args?: SelectSubset<T, MessageRecipientFindFirstOrThrowArgs<ExtArgs>>): Prisma__MessageRecipientClient<$Result.GetResult<Prisma.$MessageRecipientPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more MessageRecipients that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageRecipientFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MessageRecipients
+     * const messageRecipients = await prisma.messageRecipient.findMany()
+     * 
+     * // Get first 10 MessageRecipients
+     * const messageRecipients = await prisma.messageRecipient.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const messageRecipientWithIdOnly = await prisma.messageRecipient.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MessageRecipientFindManyArgs>(args?: SelectSubset<T, MessageRecipientFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessageRecipientPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a MessageRecipient.
+     * @param {MessageRecipientCreateArgs} args - Arguments to create a MessageRecipient.
+     * @example
+     * // Create one MessageRecipient
+     * const MessageRecipient = await prisma.messageRecipient.create({
+     *   data: {
+     *     // ... data to create a MessageRecipient
+     *   }
+     * })
+     * 
+     */
+    create<T extends MessageRecipientCreateArgs>(args: SelectSubset<T, MessageRecipientCreateArgs<ExtArgs>>): Prisma__MessageRecipientClient<$Result.GetResult<Prisma.$MessageRecipientPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many MessageRecipients.
+     * @param {MessageRecipientCreateManyArgs} args - Arguments to create many MessageRecipients.
+     * @example
+     * // Create many MessageRecipients
+     * const messageRecipient = await prisma.messageRecipient.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MessageRecipientCreateManyArgs>(args?: SelectSubset<T, MessageRecipientCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MessageRecipients and returns the data saved in the database.
+     * @param {MessageRecipientCreateManyAndReturnArgs} args - Arguments to create many MessageRecipients.
+     * @example
+     * // Create many MessageRecipients
+     * const messageRecipient = await prisma.messageRecipient.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MessageRecipients and only return the `id`
+     * const messageRecipientWithIdOnly = await prisma.messageRecipient.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MessageRecipientCreateManyAndReturnArgs>(args?: SelectSubset<T, MessageRecipientCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessageRecipientPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a MessageRecipient.
+     * @param {MessageRecipientDeleteArgs} args - Arguments to delete one MessageRecipient.
+     * @example
+     * // Delete one MessageRecipient
+     * const MessageRecipient = await prisma.messageRecipient.delete({
+     *   where: {
+     *     // ... filter to delete one MessageRecipient
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MessageRecipientDeleteArgs>(args: SelectSubset<T, MessageRecipientDeleteArgs<ExtArgs>>): Prisma__MessageRecipientClient<$Result.GetResult<Prisma.$MessageRecipientPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one MessageRecipient.
+     * @param {MessageRecipientUpdateArgs} args - Arguments to update one MessageRecipient.
+     * @example
+     * // Update one MessageRecipient
+     * const messageRecipient = await prisma.messageRecipient.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MessageRecipientUpdateArgs>(args: SelectSubset<T, MessageRecipientUpdateArgs<ExtArgs>>): Prisma__MessageRecipientClient<$Result.GetResult<Prisma.$MessageRecipientPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more MessageRecipients.
+     * @param {MessageRecipientDeleteManyArgs} args - Arguments to filter MessageRecipients to delete.
+     * @example
+     * // Delete a few MessageRecipients
+     * const { count } = await prisma.messageRecipient.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MessageRecipientDeleteManyArgs>(args?: SelectSubset<T, MessageRecipientDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MessageRecipients.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageRecipientUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MessageRecipients
+     * const messageRecipient = await prisma.messageRecipient.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MessageRecipientUpdateManyArgs>(args: SelectSubset<T, MessageRecipientUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one MessageRecipient.
+     * @param {MessageRecipientUpsertArgs} args - Arguments to update or create a MessageRecipient.
+     * @example
+     * // Update or create a MessageRecipient
+     * const messageRecipient = await prisma.messageRecipient.upsert({
+     *   create: {
+     *     // ... data to create a MessageRecipient
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MessageRecipient we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MessageRecipientUpsertArgs>(args: SelectSubset<T, MessageRecipientUpsertArgs<ExtArgs>>): Prisma__MessageRecipientClient<$Result.GetResult<Prisma.$MessageRecipientPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of MessageRecipients.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageRecipientCountArgs} args - Arguments to filter MessageRecipients to count.
+     * @example
+     * // Count the number of MessageRecipients
+     * const count = await prisma.messageRecipient.count({
+     *   where: {
+     *     // ... the filter for the MessageRecipients we want to count
+     *   }
+     * })
+    **/
+    count<T extends MessageRecipientCountArgs>(
+      args?: Subset<T, MessageRecipientCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MessageRecipientCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MessageRecipient.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageRecipientAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MessageRecipientAggregateArgs>(args: Subset<T, MessageRecipientAggregateArgs>): Prisma.PrismaPromise<GetMessageRecipientAggregateType<T>>
+
+    /**
+     * Group by MessageRecipient.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageRecipientGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MessageRecipientGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MessageRecipientGroupByArgs['orderBy'] }
+        : { orderBy?: MessageRecipientGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MessageRecipientGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMessageRecipientGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MessageRecipient model
+   */
+  readonly fields: MessageRecipientFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MessageRecipient.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MessageRecipientClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    message<T extends ArtistMessageDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArtistMessageDefaultArgs<ExtArgs>>): Prisma__ArtistMessageClient<$Result.GetResult<Prisma.$ArtistMessagePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MessageRecipient model
+   */ 
+  interface MessageRecipientFieldRefs {
+    readonly id: FieldRef<"MessageRecipient", 'String'>
+    readonly messageId: FieldRef<"MessageRecipient", 'String'>
+    readonly userId: FieldRef<"MessageRecipient", 'String'>
+    readonly deliveredAt: FieldRef<"MessageRecipient", 'DateTime'>
+    readonly readAt: FieldRef<"MessageRecipient", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MessageRecipient findUnique
+   */
+  export type MessageRecipientFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientInclude<ExtArgs> | null
+    /**
+     * Filter, which MessageRecipient to fetch.
+     */
+    where: MessageRecipientWhereUniqueInput
+  }
+
+  /**
+   * MessageRecipient findUniqueOrThrow
+   */
+  export type MessageRecipientFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientInclude<ExtArgs> | null
+    /**
+     * Filter, which MessageRecipient to fetch.
+     */
+    where: MessageRecipientWhereUniqueInput
+  }
+
+  /**
+   * MessageRecipient findFirst
+   */
+  export type MessageRecipientFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientInclude<ExtArgs> | null
+    /**
+     * Filter, which MessageRecipient to fetch.
+     */
+    where?: MessageRecipientWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MessageRecipients to fetch.
+     */
+    orderBy?: MessageRecipientOrderByWithRelationInput | MessageRecipientOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MessageRecipients.
+     */
+    cursor?: MessageRecipientWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MessageRecipients from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MessageRecipients.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MessageRecipients.
+     */
+    distinct?: MessageRecipientScalarFieldEnum | MessageRecipientScalarFieldEnum[]
+  }
+
+  /**
+   * MessageRecipient findFirstOrThrow
+   */
+  export type MessageRecipientFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientInclude<ExtArgs> | null
+    /**
+     * Filter, which MessageRecipient to fetch.
+     */
+    where?: MessageRecipientWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MessageRecipients to fetch.
+     */
+    orderBy?: MessageRecipientOrderByWithRelationInput | MessageRecipientOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MessageRecipients.
+     */
+    cursor?: MessageRecipientWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MessageRecipients from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MessageRecipients.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MessageRecipients.
+     */
+    distinct?: MessageRecipientScalarFieldEnum | MessageRecipientScalarFieldEnum[]
+  }
+
+  /**
+   * MessageRecipient findMany
+   */
+  export type MessageRecipientFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientInclude<ExtArgs> | null
+    /**
+     * Filter, which MessageRecipients to fetch.
+     */
+    where?: MessageRecipientWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MessageRecipients to fetch.
+     */
+    orderBy?: MessageRecipientOrderByWithRelationInput | MessageRecipientOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MessageRecipients.
+     */
+    cursor?: MessageRecipientWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MessageRecipients from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MessageRecipients.
+     */
+    skip?: number
+    distinct?: MessageRecipientScalarFieldEnum | MessageRecipientScalarFieldEnum[]
+  }
+
+  /**
+   * MessageRecipient create
+   */
+  export type MessageRecipientCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MessageRecipient.
+     */
+    data: XOR<MessageRecipientCreateInput, MessageRecipientUncheckedCreateInput>
+  }
+
+  /**
+   * MessageRecipient createMany
+   */
+  export type MessageRecipientCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MessageRecipients.
+     */
+    data: MessageRecipientCreateManyInput | MessageRecipientCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MessageRecipient createManyAndReturn
+   */
+  export type MessageRecipientCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many MessageRecipients.
+     */
+    data: MessageRecipientCreateManyInput | MessageRecipientCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MessageRecipient update
+   */
+  export type MessageRecipientUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MessageRecipient.
+     */
+    data: XOR<MessageRecipientUpdateInput, MessageRecipientUncheckedUpdateInput>
+    /**
+     * Choose, which MessageRecipient to update.
+     */
+    where: MessageRecipientWhereUniqueInput
+  }
+
+  /**
+   * MessageRecipient updateMany
+   */
+  export type MessageRecipientUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MessageRecipients.
+     */
+    data: XOR<MessageRecipientUpdateManyMutationInput, MessageRecipientUncheckedUpdateManyInput>
+    /**
+     * Filter which MessageRecipients to update
+     */
+    where?: MessageRecipientWhereInput
+  }
+
+  /**
+   * MessageRecipient upsert
+   */
+  export type MessageRecipientUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MessageRecipient to update in case it exists.
+     */
+    where: MessageRecipientWhereUniqueInput
+    /**
+     * In case the MessageRecipient found by the `where` argument doesn't exist, create a new MessageRecipient with this data.
+     */
+    create: XOR<MessageRecipientCreateInput, MessageRecipientUncheckedCreateInput>
+    /**
+     * In case the MessageRecipient was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MessageRecipientUpdateInput, MessageRecipientUncheckedUpdateInput>
+  }
+
+  /**
+   * MessageRecipient delete
+   */
+  export type MessageRecipientDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientInclude<ExtArgs> | null
+    /**
+     * Filter which MessageRecipient to delete.
+     */
+    where: MessageRecipientWhereUniqueInput
+  }
+
+  /**
+   * MessageRecipient deleteMany
+   */
+  export type MessageRecipientDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MessageRecipients to delete
+     */
+    where?: MessageRecipientWhereInput
+  }
+
+  /**
+   * MessageRecipient without action
+   */
+  export type MessageRecipientDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageRecipient
+     */
+    select?: MessageRecipientSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageRecipientInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -13219,6 +15437,29 @@ export namespace Prisma {
   };
 
   export type ModerationActionScalarFieldEnum = (typeof ModerationActionScalarFieldEnum)[keyof typeof ModerationActionScalarFieldEnum]
+
+
+  export const ArtistSelectionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    artistId: 'artistId',
+    active: 'active',
+    selectedAt: 'selectedAt',
+    endedAt: 'endedAt'
+  };
+
+  export type ArtistSelectionScalarFieldEnum = (typeof ArtistSelectionScalarFieldEnum)[keyof typeof ArtistSelectionScalarFieldEnum]
+
+
+  export const MessageRecipientScalarFieldEnum: {
+    id: 'id',
+    messageId: 'messageId',
+    userId: 'userId',
+    deliveredAt: 'deliveredAt',
+    readAt: 'readAt'
+  };
+
+  export type MessageRecipientScalarFieldEnum = (typeof MessageRecipientScalarFieldEnum)[keyof typeof MessageRecipientScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -13377,6 +15618,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -13479,6 +15727,8 @@ export namespace Prisma {
     payments?: PaymentListRelationFilter
     reports?: ReportListRelationFilter
     moderationActions?: ModerationActionListRelationFilter
+    artistSelections?: ArtistSelectionListRelationFilter
+    messageRecipients?: MessageRecipientListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -13495,6 +15745,8 @@ export namespace Prisma {
     payments?: PaymentOrderByRelationAggregateInput
     reports?: ReportOrderByRelationAggregateInput
     moderationActions?: ModerationActionOrderByRelationAggregateInput
+    artistSelections?: ArtistSelectionOrderByRelationAggregateInput
+    messageRecipients?: MessageRecipientOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -13514,6 +15766,8 @@ export namespace Prisma {
     payments?: PaymentListRelationFilter
     reports?: ReportListRelationFilter
     moderationActions?: ModerationActionListRelationFilter
+    artistSelections?: ArtistSelectionListRelationFilter
+    messageRecipients?: MessageRecipientListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -13554,6 +15808,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Artist"> | Date | string
     fandom?: XOR<FandomRelationFilter, FandomWhereInput>
     messages?: ArtistMessageListRelationFilter
+    selectedByUsers?: ArtistSelectionListRelationFilter
   }
 
   export type ArtistOrderByWithRelationInput = {
@@ -13565,6 +15820,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     fandom?: FandomOrderByWithRelationInput
     messages?: ArtistMessageOrderByRelationAggregateInput
+    selectedByUsers?: ArtistSelectionOrderByRelationAggregateInput
   }
 
   export type ArtistWhereUniqueInput = Prisma.AtLeast<{
@@ -13579,6 +15835,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Artist"> | Date | string
     fandom?: XOR<FandomRelationFilter, FandomWhereInput>
     messages?: ArtistMessageListRelationFilter
+    selectedByUsers?: ArtistSelectionListRelationFilter
   }, "id">
 
   export type ArtistOrderByWithAggregationInput = {
@@ -13758,6 +16015,7 @@ export namespace Prisma {
     sentAt?: DateTimeFilter<"ArtistMessage"> | Date | string
     fandom?: XOR<FandomRelationFilter, FandomWhereInput>
     artist?: XOR<ArtistRelationFilter, ArtistWhereInput>
+    recipients?: MessageRecipientListRelationFilter
   }
 
   export type ArtistMessageOrderByWithRelationInput = {
@@ -13769,6 +16027,7 @@ export namespace Prisma {
     sentAt?: SortOrder
     fandom?: FandomOrderByWithRelationInput
     artist?: ArtistOrderByWithRelationInput
+    recipients?: MessageRecipientOrderByRelationAggregateInput
   }
 
   export type ArtistMessageWhereUniqueInput = Prisma.AtLeast<{
@@ -13783,6 +16042,7 @@ export namespace Prisma {
     sentAt?: DateTimeFilter<"ArtistMessage"> | Date | string
     fandom?: XOR<FandomRelationFilter, FandomWhereInput>
     artist?: XOR<ArtistRelationFilter, ArtistWhereInput>
+    recipients?: MessageRecipientListRelationFilter
   }, "id">
 
   export type ArtistMessageOrderByWithAggregationInput = {
@@ -14161,6 +16421,129 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"ModerationAction"> | Date | string
   }
 
+  export type ArtistSelectionWhereInput = {
+    AND?: ArtistSelectionWhereInput | ArtistSelectionWhereInput[]
+    OR?: ArtistSelectionWhereInput[]
+    NOT?: ArtistSelectionWhereInput | ArtistSelectionWhereInput[]
+    id?: StringFilter<"ArtistSelection"> | string
+    userId?: StringFilter<"ArtistSelection"> | string
+    artistId?: StringFilter<"ArtistSelection"> | string
+    active?: BoolFilter<"ArtistSelection"> | boolean
+    selectedAt?: DateTimeFilter<"ArtistSelection"> | Date | string
+    endedAt?: DateTimeNullableFilter<"ArtistSelection"> | Date | string | null
+    user?: XOR<UserRelationFilter, UserWhereInput>
+    artist?: XOR<ArtistRelationFilter, ArtistWhereInput>
+  }
+
+  export type ArtistSelectionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    artistId?: SortOrder
+    active?: SortOrder
+    selectedAt?: SortOrder
+    endedAt?: SortOrderInput | SortOrder
+    user?: UserOrderByWithRelationInput
+    artist?: ArtistOrderByWithRelationInput
+  }
+
+  export type ArtistSelectionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_artistId?: ArtistSelectionUserIdArtistIdCompoundUniqueInput
+    AND?: ArtistSelectionWhereInput | ArtistSelectionWhereInput[]
+    OR?: ArtistSelectionWhereInput[]
+    NOT?: ArtistSelectionWhereInput | ArtistSelectionWhereInput[]
+    userId?: StringFilter<"ArtistSelection"> | string
+    artistId?: StringFilter<"ArtistSelection"> | string
+    active?: BoolFilter<"ArtistSelection"> | boolean
+    selectedAt?: DateTimeFilter<"ArtistSelection"> | Date | string
+    endedAt?: DateTimeNullableFilter<"ArtistSelection"> | Date | string | null
+    user?: XOR<UserRelationFilter, UserWhereInput>
+    artist?: XOR<ArtistRelationFilter, ArtistWhereInput>
+  }, "id" | "userId_artistId">
+
+  export type ArtistSelectionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    artistId?: SortOrder
+    active?: SortOrder
+    selectedAt?: SortOrder
+    endedAt?: SortOrderInput | SortOrder
+    _count?: ArtistSelectionCountOrderByAggregateInput
+    _max?: ArtistSelectionMaxOrderByAggregateInput
+    _min?: ArtistSelectionMinOrderByAggregateInput
+  }
+
+  export type ArtistSelectionScalarWhereWithAggregatesInput = {
+    AND?: ArtistSelectionScalarWhereWithAggregatesInput | ArtistSelectionScalarWhereWithAggregatesInput[]
+    OR?: ArtistSelectionScalarWhereWithAggregatesInput[]
+    NOT?: ArtistSelectionScalarWhereWithAggregatesInput | ArtistSelectionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ArtistSelection"> | string
+    userId?: StringWithAggregatesFilter<"ArtistSelection"> | string
+    artistId?: StringWithAggregatesFilter<"ArtistSelection"> | string
+    active?: BoolWithAggregatesFilter<"ArtistSelection"> | boolean
+    selectedAt?: DateTimeWithAggregatesFilter<"ArtistSelection"> | Date | string
+    endedAt?: DateTimeNullableWithAggregatesFilter<"ArtistSelection"> | Date | string | null
+  }
+
+  export type MessageRecipientWhereInput = {
+    AND?: MessageRecipientWhereInput | MessageRecipientWhereInput[]
+    OR?: MessageRecipientWhereInput[]
+    NOT?: MessageRecipientWhereInput | MessageRecipientWhereInput[]
+    id?: StringFilter<"MessageRecipient"> | string
+    messageId?: StringFilter<"MessageRecipient"> | string
+    userId?: StringFilter<"MessageRecipient"> | string
+    deliveredAt?: DateTimeFilter<"MessageRecipient"> | Date | string
+    readAt?: DateTimeNullableFilter<"MessageRecipient"> | Date | string | null
+    message?: XOR<ArtistMessageRelationFilter, ArtistMessageWhereInput>
+    user?: XOR<UserRelationFilter, UserWhereInput>
+  }
+
+  export type MessageRecipientOrderByWithRelationInput = {
+    id?: SortOrder
+    messageId?: SortOrder
+    userId?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrderInput | SortOrder
+    message?: ArtistMessageOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type MessageRecipientWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    messageId_userId?: MessageRecipientMessageIdUserIdCompoundUniqueInput
+    AND?: MessageRecipientWhereInput | MessageRecipientWhereInput[]
+    OR?: MessageRecipientWhereInput[]
+    NOT?: MessageRecipientWhereInput | MessageRecipientWhereInput[]
+    messageId?: StringFilter<"MessageRecipient"> | string
+    userId?: StringFilter<"MessageRecipient"> | string
+    deliveredAt?: DateTimeFilter<"MessageRecipient"> | Date | string
+    readAt?: DateTimeNullableFilter<"MessageRecipient"> | Date | string | null
+    message?: XOR<ArtistMessageRelationFilter, ArtistMessageWhereInput>
+    user?: XOR<UserRelationFilter, UserWhereInput>
+  }, "id" | "messageId_userId">
+
+  export type MessageRecipientOrderByWithAggregationInput = {
+    id?: SortOrder
+    messageId?: SortOrder
+    userId?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrderInput | SortOrder
+    _count?: MessageRecipientCountOrderByAggregateInput
+    _max?: MessageRecipientMaxOrderByAggregateInput
+    _min?: MessageRecipientMinOrderByAggregateInput
+  }
+
+  export type MessageRecipientScalarWhereWithAggregatesInput = {
+    AND?: MessageRecipientScalarWhereWithAggregatesInput | MessageRecipientScalarWhereWithAggregatesInput[]
+    OR?: MessageRecipientScalarWhereWithAggregatesInput[]
+    NOT?: MessageRecipientScalarWhereWithAggregatesInput | MessageRecipientScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MessageRecipient"> | string
+    messageId?: StringWithAggregatesFilter<"MessageRecipient"> | string
+    userId?: StringWithAggregatesFilter<"MessageRecipient"> | string
+    deliveredAt?: DateTimeWithAggregatesFilter<"MessageRecipient"> | Date | string
+    readAt?: DateTimeNullableWithAggregatesFilter<"MessageRecipient"> | Date | string | null
+  }
+
   export type FandomCreateInput = {
     id?: string
     name: string
@@ -14254,6 +16637,8 @@ export namespace Prisma {
     payments?: PaymentCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutReporterInput
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -14270,6 +16655,8 @@ export namespace Prisma {
     payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutReporterInput
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionUncheckedCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -14286,6 +16673,8 @@ export namespace Prisma {
     payments?: PaymentUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutReporterNestedInput
     moderationActions?: ModerationActionUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -14302,6 +16691,8 @@ export namespace Prisma {
     payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutReporterNestedInput
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUncheckedUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -14342,6 +16733,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     fandom: FandomCreateNestedOneWithoutArtistsInput
     messages?: ArtistMessageCreateNestedManyWithoutArtistInput
+    selectedByUsers?: ArtistSelectionCreateNestedManyWithoutArtistInput
   }
 
   export type ArtistUncheckedCreateInput = {
@@ -14352,6 +16744,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     messages?: ArtistMessageUncheckedCreateNestedManyWithoutArtistInput
+    selectedByUsers?: ArtistSelectionUncheckedCreateNestedManyWithoutArtistInput
   }
 
   export type ArtistUpdateInput = {
@@ -14362,6 +16755,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fandom?: FandomUpdateOneRequiredWithoutArtistsNestedInput
     messages?: ArtistMessageUpdateManyWithoutArtistNestedInput
+    selectedByUsers?: ArtistSelectionUpdateManyWithoutArtistNestedInput
   }
 
   export type ArtistUncheckedUpdateInput = {
@@ -14372,6 +16766,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     messages?: ArtistMessageUncheckedUpdateManyWithoutArtistNestedInput
+    selectedByUsers?: ArtistSelectionUncheckedUpdateManyWithoutArtistNestedInput
   }
 
   export type ArtistCreateManyInput = {
@@ -14547,6 +16942,7 @@ export namespace Prisma {
     sentAt?: Date | string
     fandom: FandomCreateNestedOneWithoutMessagesInput
     artist: ArtistCreateNestedOneWithoutMessagesInput
+    recipients?: MessageRecipientCreateNestedManyWithoutMessageInput
   }
 
   export type ArtistMessageUncheckedCreateInput = {
@@ -14556,6 +16952,7 @@ export namespace Prisma {
     title: string
     body: string
     sentAt?: Date | string
+    recipients?: MessageRecipientUncheckedCreateNestedManyWithoutMessageInput
   }
 
   export type ArtistMessageUpdateInput = {
@@ -14565,6 +16962,7 @@ export namespace Prisma {
     sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fandom?: FandomUpdateOneRequiredWithoutMessagesNestedInput
     artist?: ArtistUpdateOneRequiredWithoutMessagesNestedInput
+    recipients?: MessageRecipientUpdateManyWithoutMessageNestedInput
   }
 
   export type ArtistMessageUncheckedUpdateInput = {
@@ -14574,6 +16972,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recipients?: MessageRecipientUncheckedUpdateManyWithoutMessageNestedInput
   }
 
   export type ArtistMessageCreateManyInput = {
@@ -14962,6 +17361,121 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ArtistSelectionCreateInput = {
+    id?: string
+    active?: boolean
+    selectedAt?: Date | string
+    endedAt?: Date | string | null
+    user: UserCreateNestedOneWithoutArtistSelectionsInput
+    artist: ArtistCreateNestedOneWithoutSelectedByUsersInput
+  }
+
+  export type ArtistSelectionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    artistId: string
+    active?: boolean
+    selectedAt?: Date | string
+    endedAt?: Date | string | null
+  }
+
+  export type ArtistSelectionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneRequiredWithoutArtistSelectionsNestedInput
+    artist?: ArtistUpdateOneRequiredWithoutSelectedByUsersNestedInput
+  }
+
+  export type ArtistSelectionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    artistId?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ArtistSelectionCreateManyInput = {
+    id?: string
+    userId: string
+    artistId: string
+    active?: boolean
+    selectedAt?: Date | string
+    endedAt?: Date | string | null
+  }
+
+  export type ArtistSelectionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ArtistSelectionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    artistId?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MessageRecipientCreateInput = {
+    id?: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+    message: ArtistMessageCreateNestedOneWithoutRecipientsInput
+    user: UserCreateNestedOneWithoutMessageRecipientsInput
+  }
+
+  export type MessageRecipientUncheckedCreateInput = {
+    id?: string
+    messageId: string
+    userId: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+  }
+
+  export type MessageRecipientUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    message?: ArtistMessageUpdateOneRequiredWithoutRecipientsNestedInput
+    user?: UserUpdateOneRequiredWithoutMessageRecipientsNestedInput
+  }
+
+  export type MessageRecipientUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MessageRecipientCreateManyInput = {
+    id?: string
+    messageId: string
+    userId: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+  }
+
+  export type MessageRecipientUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MessageRecipientUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -15139,6 +17653,18 @@ export namespace Prisma {
     none?: ModerationActionWhereInput
   }
 
+  export type ArtistSelectionListRelationFilter = {
+    every?: ArtistSelectionWhereInput
+    some?: ArtistSelectionWhereInput
+    none?: ArtistSelectionWhereInput
+  }
+
+  export type MessageRecipientListRelationFilter = {
+    every?: MessageRecipientWhereInput
+    some?: MessageRecipientWhereInput
+    none?: MessageRecipientWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -15161,6 +17687,14 @@ export namespace Prisma {
   }
 
   export type ModerationActionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ArtistSelectionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MessageRecipientOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -15693,6 +18227,85 @@ export namespace Prisma {
     _max?: NestedEnumModerationActionTypeFilter<$PrismaModel>
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type ArtistSelectionUserIdArtistIdCompoundUniqueInput = {
+    userId: string
+    artistId: string
+  }
+
+  export type ArtistSelectionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    artistId?: SortOrder
+    active?: SortOrder
+    selectedAt?: SortOrder
+    endedAt?: SortOrder
+  }
+
+  export type ArtistSelectionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    artistId?: SortOrder
+    active?: SortOrder
+    selectedAt?: SortOrder
+    endedAt?: SortOrder
+  }
+
+  export type ArtistSelectionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    artistId?: SortOrder
+    active?: SortOrder
+    selectedAt?: SortOrder
+    endedAt?: SortOrder
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type ArtistMessageRelationFilter = {
+    is?: ArtistMessageWhereInput
+    isNot?: ArtistMessageWhereInput
+  }
+
+  export type MessageRecipientMessageIdUserIdCompoundUniqueInput = {
+    messageId: string
+    userId: string
+  }
+
+  export type MessageRecipientCountOrderByAggregateInput = {
+    id?: SortOrder
+    messageId?: SortOrder
+    userId?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrder
+  }
+
+  export type MessageRecipientMaxOrderByAggregateInput = {
+    id?: SortOrder
+    messageId?: SortOrder
+    userId?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrder
+  }
+
+  export type MessageRecipientMinOrderByAggregateInput = {
+    id?: SortOrder
+    messageId?: SortOrder
+    userId?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrder
+  }
+
   export type ArtistCreateNestedManyWithoutFandomInput = {
     create?: XOR<ArtistCreateWithoutFandomInput, ArtistUncheckedCreateWithoutFandomInput> | ArtistCreateWithoutFandomInput[] | ArtistUncheckedCreateWithoutFandomInput[]
     connectOrCreate?: ArtistCreateOrConnectWithoutFandomInput | ArtistCreateOrConnectWithoutFandomInput[]
@@ -15911,6 +18524,20 @@ export namespace Prisma {
     connect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
   }
 
+  export type ArtistSelectionCreateNestedManyWithoutUserInput = {
+    create?: XOR<ArtistSelectionCreateWithoutUserInput, ArtistSelectionUncheckedCreateWithoutUserInput> | ArtistSelectionCreateWithoutUserInput[] | ArtistSelectionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ArtistSelectionCreateOrConnectWithoutUserInput | ArtistSelectionCreateOrConnectWithoutUserInput[]
+    createMany?: ArtistSelectionCreateManyUserInputEnvelope
+    connect?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+  }
+
+  export type MessageRecipientCreateNestedManyWithoutUserInput = {
+    create?: XOR<MessageRecipientCreateWithoutUserInput, MessageRecipientUncheckedCreateWithoutUserInput> | MessageRecipientCreateWithoutUserInput[] | MessageRecipientUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MessageRecipientCreateOrConnectWithoutUserInput | MessageRecipientCreateOrConnectWithoutUserInput[]
+    createMany?: MessageRecipientCreateManyUserInputEnvelope
+    connect?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+  }
+
   export type CommunityPostUncheckedCreateNestedManyWithoutAuthorInput = {
     create?: XOR<CommunityPostCreateWithoutAuthorInput, CommunityPostUncheckedCreateWithoutAuthorInput> | CommunityPostCreateWithoutAuthorInput[] | CommunityPostUncheckedCreateWithoutAuthorInput[]
     connectOrCreate?: CommunityPostCreateOrConnectWithoutAuthorInput | CommunityPostCreateOrConnectWithoutAuthorInput[]
@@ -15951,6 +18578,20 @@ export namespace Prisma {
     connectOrCreate?: ModerationActionCreateOrConnectWithoutAdminUserInput | ModerationActionCreateOrConnectWithoutAdminUserInput[]
     createMany?: ModerationActionCreateManyAdminUserInputEnvelope
     connect?: ModerationActionWhereUniqueInput | ModerationActionWhereUniqueInput[]
+  }
+
+  export type ArtistSelectionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ArtistSelectionCreateWithoutUserInput, ArtistSelectionUncheckedCreateWithoutUserInput> | ArtistSelectionCreateWithoutUserInput[] | ArtistSelectionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ArtistSelectionCreateOrConnectWithoutUserInput | ArtistSelectionCreateOrConnectWithoutUserInput[]
+    createMany?: ArtistSelectionCreateManyUserInputEnvelope
+    connect?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+  }
+
+  export type MessageRecipientUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<MessageRecipientCreateWithoutUserInput, MessageRecipientUncheckedCreateWithoutUserInput> | MessageRecipientCreateWithoutUserInput[] | MessageRecipientUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MessageRecipientCreateOrConnectWithoutUserInput | MessageRecipientCreateOrConnectWithoutUserInput[]
+    createMany?: MessageRecipientCreateManyUserInputEnvelope
+    connect?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
@@ -16045,6 +18686,34 @@ export namespace Prisma {
     deleteMany?: ModerationActionScalarWhereInput | ModerationActionScalarWhereInput[]
   }
 
+  export type ArtistSelectionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ArtistSelectionCreateWithoutUserInput, ArtistSelectionUncheckedCreateWithoutUserInput> | ArtistSelectionCreateWithoutUserInput[] | ArtistSelectionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ArtistSelectionCreateOrConnectWithoutUserInput | ArtistSelectionCreateOrConnectWithoutUserInput[]
+    upsert?: ArtistSelectionUpsertWithWhereUniqueWithoutUserInput | ArtistSelectionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ArtistSelectionCreateManyUserInputEnvelope
+    set?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    disconnect?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    delete?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    connect?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    update?: ArtistSelectionUpdateWithWhereUniqueWithoutUserInput | ArtistSelectionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ArtistSelectionUpdateManyWithWhereWithoutUserInput | ArtistSelectionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ArtistSelectionScalarWhereInput | ArtistSelectionScalarWhereInput[]
+  }
+
+  export type MessageRecipientUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MessageRecipientCreateWithoutUserInput, MessageRecipientUncheckedCreateWithoutUserInput> | MessageRecipientCreateWithoutUserInput[] | MessageRecipientUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MessageRecipientCreateOrConnectWithoutUserInput | MessageRecipientCreateOrConnectWithoutUserInput[]
+    upsert?: MessageRecipientUpsertWithWhereUniqueWithoutUserInput | MessageRecipientUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MessageRecipientCreateManyUserInputEnvelope
+    set?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    disconnect?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    delete?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    connect?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    update?: MessageRecipientUpdateWithWhereUniqueWithoutUserInput | MessageRecipientUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MessageRecipientUpdateManyWithWhereWithoutUserInput | MessageRecipientUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MessageRecipientScalarWhereInput | MessageRecipientScalarWhereInput[]
+  }
+
   export type CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput = {
     create?: XOR<CommunityPostCreateWithoutAuthorInput, CommunityPostUncheckedCreateWithoutAuthorInput> | CommunityPostCreateWithoutAuthorInput[] | CommunityPostUncheckedCreateWithoutAuthorInput[]
     connectOrCreate?: CommunityPostCreateOrConnectWithoutAuthorInput | CommunityPostCreateOrConnectWithoutAuthorInput[]
@@ -16129,6 +18798,34 @@ export namespace Prisma {
     deleteMany?: ModerationActionScalarWhereInput | ModerationActionScalarWhereInput[]
   }
 
+  export type ArtistSelectionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ArtistSelectionCreateWithoutUserInput, ArtistSelectionUncheckedCreateWithoutUserInput> | ArtistSelectionCreateWithoutUserInput[] | ArtistSelectionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ArtistSelectionCreateOrConnectWithoutUserInput | ArtistSelectionCreateOrConnectWithoutUserInput[]
+    upsert?: ArtistSelectionUpsertWithWhereUniqueWithoutUserInput | ArtistSelectionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ArtistSelectionCreateManyUserInputEnvelope
+    set?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    disconnect?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    delete?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    connect?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    update?: ArtistSelectionUpdateWithWhereUniqueWithoutUserInput | ArtistSelectionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ArtistSelectionUpdateManyWithWhereWithoutUserInput | ArtistSelectionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ArtistSelectionScalarWhereInput | ArtistSelectionScalarWhereInput[]
+  }
+
+  export type MessageRecipientUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MessageRecipientCreateWithoutUserInput, MessageRecipientUncheckedCreateWithoutUserInput> | MessageRecipientCreateWithoutUserInput[] | MessageRecipientUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MessageRecipientCreateOrConnectWithoutUserInput | MessageRecipientCreateOrConnectWithoutUserInput[]
+    upsert?: MessageRecipientUpsertWithWhereUniqueWithoutUserInput | MessageRecipientUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MessageRecipientCreateManyUserInputEnvelope
+    set?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    disconnect?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    delete?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    connect?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    update?: MessageRecipientUpdateWithWhereUniqueWithoutUserInput | MessageRecipientUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MessageRecipientUpdateManyWithWhereWithoutUserInput | MessageRecipientUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MessageRecipientScalarWhereInput | MessageRecipientScalarWhereInput[]
+  }
+
   export type FandomCreateNestedOneWithoutArtistsInput = {
     create?: XOR<FandomCreateWithoutArtistsInput, FandomUncheckedCreateWithoutArtistsInput>
     connectOrCreate?: FandomCreateOrConnectWithoutArtistsInput
@@ -16142,11 +18839,25 @@ export namespace Prisma {
     connect?: ArtistMessageWhereUniqueInput | ArtistMessageWhereUniqueInput[]
   }
 
+  export type ArtistSelectionCreateNestedManyWithoutArtistInput = {
+    create?: XOR<ArtistSelectionCreateWithoutArtistInput, ArtistSelectionUncheckedCreateWithoutArtistInput> | ArtistSelectionCreateWithoutArtistInput[] | ArtistSelectionUncheckedCreateWithoutArtistInput[]
+    connectOrCreate?: ArtistSelectionCreateOrConnectWithoutArtistInput | ArtistSelectionCreateOrConnectWithoutArtistInput[]
+    createMany?: ArtistSelectionCreateManyArtistInputEnvelope
+    connect?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+  }
+
   export type ArtistMessageUncheckedCreateNestedManyWithoutArtistInput = {
     create?: XOR<ArtistMessageCreateWithoutArtistInput, ArtistMessageUncheckedCreateWithoutArtistInput> | ArtistMessageCreateWithoutArtistInput[] | ArtistMessageUncheckedCreateWithoutArtistInput[]
     connectOrCreate?: ArtistMessageCreateOrConnectWithoutArtistInput | ArtistMessageCreateOrConnectWithoutArtistInput[]
     createMany?: ArtistMessageCreateManyArtistInputEnvelope
     connect?: ArtistMessageWhereUniqueInput | ArtistMessageWhereUniqueInput[]
+  }
+
+  export type ArtistSelectionUncheckedCreateNestedManyWithoutArtistInput = {
+    create?: XOR<ArtistSelectionCreateWithoutArtistInput, ArtistSelectionUncheckedCreateWithoutArtistInput> | ArtistSelectionCreateWithoutArtistInput[] | ArtistSelectionUncheckedCreateWithoutArtistInput[]
+    connectOrCreate?: ArtistSelectionCreateOrConnectWithoutArtistInput | ArtistSelectionCreateOrConnectWithoutArtistInput[]
+    createMany?: ArtistSelectionCreateManyArtistInputEnvelope
+    connect?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
   }
 
   export type FandomUpdateOneRequiredWithoutArtistsNestedInput = {
@@ -16171,6 +18882,20 @@ export namespace Prisma {
     deleteMany?: ArtistMessageScalarWhereInput | ArtistMessageScalarWhereInput[]
   }
 
+  export type ArtistSelectionUpdateManyWithoutArtistNestedInput = {
+    create?: XOR<ArtistSelectionCreateWithoutArtistInput, ArtistSelectionUncheckedCreateWithoutArtistInput> | ArtistSelectionCreateWithoutArtistInput[] | ArtistSelectionUncheckedCreateWithoutArtistInput[]
+    connectOrCreate?: ArtistSelectionCreateOrConnectWithoutArtistInput | ArtistSelectionCreateOrConnectWithoutArtistInput[]
+    upsert?: ArtistSelectionUpsertWithWhereUniqueWithoutArtistInput | ArtistSelectionUpsertWithWhereUniqueWithoutArtistInput[]
+    createMany?: ArtistSelectionCreateManyArtistInputEnvelope
+    set?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    disconnect?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    delete?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    connect?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    update?: ArtistSelectionUpdateWithWhereUniqueWithoutArtistInput | ArtistSelectionUpdateWithWhereUniqueWithoutArtistInput[]
+    updateMany?: ArtistSelectionUpdateManyWithWhereWithoutArtistInput | ArtistSelectionUpdateManyWithWhereWithoutArtistInput[]
+    deleteMany?: ArtistSelectionScalarWhereInput | ArtistSelectionScalarWhereInput[]
+  }
+
   export type ArtistMessageUncheckedUpdateManyWithoutArtistNestedInput = {
     create?: XOR<ArtistMessageCreateWithoutArtistInput, ArtistMessageUncheckedCreateWithoutArtistInput> | ArtistMessageCreateWithoutArtistInput[] | ArtistMessageUncheckedCreateWithoutArtistInput[]
     connectOrCreate?: ArtistMessageCreateOrConnectWithoutArtistInput | ArtistMessageCreateOrConnectWithoutArtistInput[]
@@ -16183,6 +18908,20 @@ export namespace Prisma {
     update?: ArtistMessageUpdateWithWhereUniqueWithoutArtistInput | ArtistMessageUpdateWithWhereUniqueWithoutArtistInput[]
     updateMany?: ArtistMessageUpdateManyWithWhereWithoutArtistInput | ArtistMessageUpdateManyWithWhereWithoutArtistInput[]
     deleteMany?: ArtistMessageScalarWhereInput | ArtistMessageScalarWhereInput[]
+  }
+
+  export type ArtistSelectionUncheckedUpdateManyWithoutArtistNestedInput = {
+    create?: XOR<ArtistSelectionCreateWithoutArtistInput, ArtistSelectionUncheckedCreateWithoutArtistInput> | ArtistSelectionCreateWithoutArtistInput[] | ArtistSelectionUncheckedCreateWithoutArtistInput[]
+    connectOrCreate?: ArtistSelectionCreateOrConnectWithoutArtistInput | ArtistSelectionCreateOrConnectWithoutArtistInput[]
+    upsert?: ArtistSelectionUpsertWithWhereUniqueWithoutArtistInput | ArtistSelectionUpsertWithWhereUniqueWithoutArtistInput[]
+    createMany?: ArtistSelectionCreateManyArtistInputEnvelope
+    set?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    disconnect?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    delete?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    connect?: ArtistSelectionWhereUniqueInput | ArtistSelectionWhereUniqueInput[]
+    update?: ArtistSelectionUpdateWithWhereUniqueWithoutArtistInput | ArtistSelectionUpdateWithWhereUniqueWithoutArtistInput[]
+    updateMany?: ArtistSelectionUpdateManyWithWhereWithoutArtistInput | ArtistSelectionUpdateManyWithWhereWithoutArtistInput[]
+    deleteMany?: ArtistSelectionScalarWhereInput | ArtistSelectionScalarWhereInput[]
   }
 
   export type CommunityPostCreatemediaUrlsInput = {
@@ -16312,6 +19051,20 @@ export namespace Prisma {
     connect?: ArtistWhereUniqueInput
   }
 
+  export type MessageRecipientCreateNestedManyWithoutMessageInput = {
+    create?: XOR<MessageRecipientCreateWithoutMessageInput, MessageRecipientUncheckedCreateWithoutMessageInput> | MessageRecipientCreateWithoutMessageInput[] | MessageRecipientUncheckedCreateWithoutMessageInput[]
+    connectOrCreate?: MessageRecipientCreateOrConnectWithoutMessageInput | MessageRecipientCreateOrConnectWithoutMessageInput[]
+    createMany?: MessageRecipientCreateManyMessageInputEnvelope
+    connect?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+  }
+
+  export type MessageRecipientUncheckedCreateNestedManyWithoutMessageInput = {
+    create?: XOR<MessageRecipientCreateWithoutMessageInput, MessageRecipientUncheckedCreateWithoutMessageInput> | MessageRecipientCreateWithoutMessageInput[] | MessageRecipientUncheckedCreateWithoutMessageInput[]
+    connectOrCreate?: MessageRecipientCreateOrConnectWithoutMessageInput | MessageRecipientCreateOrConnectWithoutMessageInput[]
+    createMany?: MessageRecipientCreateManyMessageInputEnvelope
+    connect?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+  }
+
   export type FandomUpdateOneRequiredWithoutMessagesNestedInput = {
     create?: XOR<FandomCreateWithoutMessagesInput, FandomUncheckedCreateWithoutMessagesInput>
     connectOrCreate?: FandomCreateOrConnectWithoutMessagesInput
@@ -16326,6 +19079,34 @@ export namespace Prisma {
     upsert?: ArtistUpsertWithoutMessagesInput
     connect?: ArtistWhereUniqueInput
     update?: XOR<XOR<ArtistUpdateToOneWithWhereWithoutMessagesInput, ArtistUpdateWithoutMessagesInput>, ArtistUncheckedUpdateWithoutMessagesInput>
+  }
+
+  export type MessageRecipientUpdateManyWithoutMessageNestedInput = {
+    create?: XOR<MessageRecipientCreateWithoutMessageInput, MessageRecipientUncheckedCreateWithoutMessageInput> | MessageRecipientCreateWithoutMessageInput[] | MessageRecipientUncheckedCreateWithoutMessageInput[]
+    connectOrCreate?: MessageRecipientCreateOrConnectWithoutMessageInput | MessageRecipientCreateOrConnectWithoutMessageInput[]
+    upsert?: MessageRecipientUpsertWithWhereUniqueWithoutMessageInput | MessageRecipientUpsertWithWhereUniqueWithoutMessageInput[]
+    createMany?: MessageRecipientCreateManyMessageInputEnvelope
+    set?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    disconnect?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    delete?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    connect?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    update?: MessageRecipientUpdateWithWhereUniqueWithoutMessageInput | MessageRecipientUpdateWithWhereUniqueWithoutMessageInput[]
+    updateMany?: MessageRecipientUpdateManyWithWhereWithoutMessageInput | MessageRecipientUpdateManyWithWhereWithoutMessageInput[]
+    deleteMany?: MessageRecipientScalarWhereInput | MessageRecipientScalarWhereInput[]
+  }
+
+  export type MessageRecipientUncheckedUpdateManyWithoutMessageNestedInput = {
+    create?: XOR<MessageRecipientCreateWithoutMessageInput, MessageRecipientUncheckedCreateWithoutMessageInput> | MessageRecipientCreateWithoutMessageInput[] | MessageRecipientUncheckedCreateWithoutMessageInput[]
+    connectOrCreate?: MessageRecipientCreateOrConnectWithoutMessageInput | MessageRecipientCreateOrConnectWithoutMessageInput[]
+    upsert?: MessageRecipientUpsertWithWhereUniqueWithoutMessageInput | MessageRecipientUpsertWithWhereUniqueWithoutMessageInput[]
+    createMany?: MessageRecipientCreateManyMessageInputEnvelope
+    set?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    disconnect?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    delete?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    connect?: MessageRecipientWhereUniqueInput | MessageRecipientWhereUniqueInput[]
+    update?: MessageRecipientUpdateWithWhereUniqueWithoutMessageInput | MessageRecipientUpdateWithWhereUniqueWithoutMessageInput[]
+    updateMany?: MessageRecipientUpdateManyWithWhereWithoutMessageInput | MessageRecipientUpdateManyWithWhereWithoutMessageInput[]
+    deleteMany?: MessageRecipientScalarWhereInput | MessageRecipientScalarWhereInput[]
   }
 
   export type FandomCreateNestedOneWithoutPlansInput = {
@@ -16588,6 +19369,66 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutModerationActionsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutModerationActionsInput, UserUpdateWithoutModerationActionsInput>, UserUncheckedUpdateWithoutModerationActionsInput>
+  }
+
+  export type UserCreateNestedOneWithoutArtistSelectionsInput = {
+    create?: XOR<UserCreateWithoutArtistSelectionsInput, UserUncheckedCreateWithoutArtistSelectionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutArtistSelectionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ArtistCreateNestedOneWithoutSelectedByUsersInput = {
+    create?: XOR<ArtistCreateWithoutSelectedByUsersInput, ArtistUncheckedCreateWithoutSelectedByUsersInput>
+    connectOrCreate?: ArtistCreateOrConnectWithoutSelectedByUsersInput
+    connect?: ArtistWhereUniqueInput
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type UserUpdateOneRequiredWithoutArtistSelectionsNestedInput = {
+    create?: XOR<UserCreateWithoutArtistSelectionsInput, UserUncheckedCreateWithoutArtistSelectionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutArtistSelectionsInput
+    upsert?: UserUpsertWithoutArtistSelectionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutArtistSelectionsInput, UserUpdateWithoutArtistSelectionsInput>, UserUncheckedUpdateWithoutArtistSelectionsInput>
+  }
+
+  export type ArtistUpdateOneRequiredWithoutSelectedByUsersNestedInput = {
+    create?: XOR<ArtistCreateWithoutSelectedByUsersInput, ArtistUncheckedCreateWithoutSelectedByUsersInput>
+    connectOrCreate?: ArtistCreateOrConnectWithoutSelectedByUsersInput
+    upsert?: ArtistUpsertWithoutSelectedByUsersInput
+    connect?: ArtistWhereUniqueInput
+    update?: XOR<XOR<ArtistUpdateToOneWithWhereWithoutSelectedByUsersInput, ArtistUpdateWithoutSelectedByUsersInput>, ArtistUncheckedUpdateWithoutSelectedByUsersInput>
+  }
+
+  export type ArtistMessageCreateNestedOneWithoutRecipientsInput = {
+    create?: XOR<ArtistMessageCreateWithoutRecipientsInput, ArtistMessageUncheckedCreateWithoutRecipientsInput>
+    connectOrCreate?: ArtistMessageCreateOrConnectWithoutRecipientsInput
+    connect?: ArtistMessageWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutMessageRecipientsInput = {
+    create?: XOR<UserCreateWithoutMessageRecipientsInput, UserUncheckedCreateWithoutMessageRecipientsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMessageRecipientsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ArtistMessageUpdateOneRequiredWithoutRecipientsNestedInput = {
+    create?: XOR<ArtistMessageCreateWithoutRecipientsInput, ArtistMessageUncheckedCreateWithoutRecipientsInput>
+    connectOrCreate?: ArtistMessageCreateOrConnectWithoutRecipientsInput
+    upsert?: ArtistMessageUpsertWithoutRecipientsInput
+    connect?: ArtistMessageWhereUniqueInput
+    update?: XOR<XOR<ArtistMessageUpdateToOneWithWhereWithoutRecipientsInput, ArtistMessageUpdateWithoutRecipientsInput>, ArtistMessageUncheckedUpdateWithoutRecipientsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutMessageRecipientsNestedInput = {
+    create?: XOR<UserCreateWithoutMessageRecipientsInput, UserUncheckedCreateWithoutMessageRecipientsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMessageRecipientsInput
+    upsert?: UserUpsertWithoutMessageRecipientsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMessageRecipientsInput, UserUpdateWithoutMessageRecipientsInput>, UserUncheckedUpdateWithoutMessageRecipientsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -16853,6 +19694,19 @@ export namespace Prisma {
     _max?: NestedEnumModerationActionTypeFilter<$PrismaModel>
   }
 
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type ArtistCreateWithoutFandomInput = {
     id?: string
     displayName: string
@@ -16860,6 +19714,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     messages?: ArtistMessageCreateNestedManyWithoutArtistInput
+    selectedByUsers?: ArtistSelectionCreateNestedManyWithoutArtistInput
   }
 
   export type ArtistUncheckedCreateWithoutFandomInput = {
@@ -16869,6 +19724,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     messages?: ArtistMessageUncheckedCreateNestedManyWithoutArtistInput
+    selectedByUsers?: ArtistSelectionUncheckedCreateNestedManyWithoutArtistInput
   }
 
   export type ArtistCreateOrConnectWithoutFandomInput = {
@@ -16951,6 +19807,7 @@ export namespace Prisma {
     body: string
     sentAt?: Date | string
     artist: ArtistCreateNestedOneWithoutMessagesInput
+    recipients?: MessageRecipientCreateNestedManyWithoutMessageInput
   }
 
   export type ArtistMessageUncheckedCreateWithoutFandomInput = {
@@ -16959,6 +19816,7 @@ export namespace Prisma {
     title: string
     body: string
     sentAt?: Date | string
+    recipients?: MessageRecipientUncheckedCreateNestedManyWithoutMessageInput
   }
 
   export type ArtistMessageCreateOrConnectWithoutFandomInput = {
@@ -17263,6 +20121,56 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ArtistSelectionCreateWithoutUserInput = {
+    id?: string
+    active?: boolean
+    selectedAt?: Date | string
+    endedAt?: Date | string | null
+    artist: ArtistCreateNestedOneWithoutSelectedByUsersInput
+  }
+
+  export type ArtistSelectionUncheckedCreateWithoutUserInput = {
+    id?: string
+    artistId: string
+    active?: boolean
+    selectedAt?: Date | string
+    endedAt?: Date | string | null
+  }
+
+  export type ArtistSelectionCreateOrConnectWithoutUserInput = {
+    where: ArtistSelectionWhereUniqueInput
+    create: XOR<ArtistSelectionCreateWithoutUserInput, ArtistSelectionUncheckedCreateWithoutUserInput>
+  }
+
+  export type ArtistSelectionCreateManyUserInputEnvelope = {
+    data: ArtistSelectionCreateManyUserInput | ArtistSelectionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MessageRecipientCreateWithoutUserInput = {
+    id?: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+    message: ArtistMessageCreateNestedOneWithoutRecipientsInput
+  }
+
+  export type MessageRecipientUncheckedCreateWithoutUserInput = {
+    id?: string
+    messageId: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+  }
+
+  export type MessageRecipientCreateOrConnectWithoutUserInput = {
+    where: MessageRecipientWhereUniqueInput
+    create: XOR<MessageRecipientCreateWithoutUserInput, MessageRecipientUncheckedCreateWithoutUserInput>
+  }
+
+  export type MessageRecipientCreateManyUserInputEnvelope = {
+    data: MessageRecipientCreateManyUserInput | MessageRecipientCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CommunityPostUpsertWithWhereUniqueWithoutAuthorInput = {
     where: CommunityPostWhereUniqueInput
     update: XOR<CommunityPostUpdateWithoutAuthorInput, CommunityPostUncheckedUpdateWithoutAuthorInput>
@@ -17423,6 +20331,61 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"ModerationAction"> | Date | string
   }
 
+  export type ArtistSelectionUpsertWithWhereUniqueWithoutUserInput = {
+    where: ArtistSelectionWhereUniqueInput
+    update: XOR<ArtistSelectionUpdateWithoutUserInput, ArtistSelectionUncheckedUpdateWithoutUserInput>
+    create: XOR<ArtistSelectionCreateWithoutUserInput, ArtistSelectionUncheckedCreateWithoutUserInput>
+  }
+
+  export type ArtistSelectionUpdateWithWhereUniqueWithoutUserInput = {
+    where: ArtistSelectionWhereUniqueInput
+    data: XOR<ArtistSelectionUpdateWithoutUserInput, ArtistSelectionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ArtistSelectionUpdateManyWithWhereWithoutUserInput = {
+    where: ArtistSelectionScalarWhereInput
+    data: XOR<ArtistSelectionUpdateManyMutationInput, ArtistSelectionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ArtistSelectionScalarWhereInput = {
+    AND?: ArtistSelectionScalarWhereInput | ArtistSelectionScalarWhereInput[]
+    OR?: ArtistSelectionScalarWhereInput[]
+    NOT?: ArtistSelectionScalarWhereInput | ArtistSelectionScalarWhereInput[]
+    id?: StringFilter<"ArtistSelection"> | string
+    userId?: StringFilter<"ArtistSelection"> | string
+    artistId?: StringFilter<"ArtistSelection"> | string
+    active?: BoolFilter<"ArtistSelection"> | boolean
+    selectedAt?: DateTimeFilter<"ArtistSelection"> | Date | string
+    endedAt?: DateTimeNullableFilter<"ArtistSelection"> | Date | string | null
+  }
+
+  export type MessageRecipientUpsertWithWhereUniqueWithoutUserInput = {
+    where: MessageRecipientWhereUniqueInput
+    update: XOR<MessageRecipientUpdateWithoutUserInput, MessageRecipientUncheckedUpdateWithoutUserInput>
+    create: XOR<MessageRecipientCreateWithoutUserInput, MessageRecipientUncheckedCreateWithoutUserInput>
+  }
+
+  export type MessageRecipientUpdateWithWhereUniqueWithoutUserInput = {
+    where: MessageRecipientWhereUniqueInput
+    data: XOR<MessageRecipientUpdateWithoutUserInput, MessageRecipientUncheckedUpdateWithoutUserInput>
+  }
+
+  export type MessageRecipientUpdateManyWithWhereWithoutUserInput = {
+    where: MessageRecipientScalarWhereInput
+    data: XOR<MessageRecipientUpdateManyMutationInput, MessageRecipientUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type MessageRecipientScalarWhereInput = {
+    AND?: MessageRecipientScalarWhereInput | MessageRecipientScalarWhereInput[]
+    OR?: MessageRecipientScalarWhereInput[]
+    NOT?: MessageRecipientScalarWhereInput | MessageRecipientScalarWhereInput[]
+    id?: StringFilter<"MessageRecipient"> | string
+    messageId?: StringFilter<"MessageRecipient"> | string
+    userId?: StringFilter<"MessageRecipient"> | string
+    deliveredAt?: DateTimeFilter<"MessageRecipient"> | Date | string
+    readAt?: DateTimeNullableFilter<"MessageRecipient"> | Date | string | null
+  }
+
   export type FandomCreateWithoutArtistsInput = {
     id?: string
     name: string
@@ -17458,6 +20421,7 @@ export namespace Prisma {
     body: string
     sentAt?: Date | string
     fandom: FandomCreateNestedOneWithoutMessagesInput
+    recipients?: MessageRecipientCreateNestedManyWithoutMessageInput
   }
 
   export type ArtistMessageUncheckedCreateWithoutArtistInput = {
@@ -17466,6 +20430,7 @@ export namespace Prisma {
     title: string
     body: string
     sentAt?: Date | string
+    recipients?: MessageRecipientUncheckedCreateNestedManyWithoutMessageInput
   }
 
   export type ArtistMessageCreateOrConnectWithoutArtistInput = {
@@ -17475,6 +20440,32 @@ export namespace Prisma {
 
   export type ArtistMessageCreateManyArtistInputEnvelope = {
     data: ArtistMessageCreateManyArtistInput | ArtistMessageCreateManyArtistInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArtistSelectionCreateWithoutArtistInput = {
+    id?: string
+    active?: boolean
+    selectedAt?: Date | string
+    endedAt?: Date | string | null
+    user: UserCreateNestedOneWithoutArtistSelectionsInput
+  }
+
+  export type ArtistSelectionUncheckedCreateWithoutArtistInput = {
+    id?: string
+    userId: string
+    active?: boolean
+    selectedAt?: Date | string
+    endedAt?: Date | string | null
+  }
+
+  export type ArtistSelectionCreateOrConnectWithoutArtistInput = {
+    where: ArtistSelectionWhereUniqueInput
+    create: XOR<ArtistSelectionCreateWithoutArtistInput, ArtistSelectionUncheckedCreateWithoutArtistInput>
+  }
+
+  export type ArtistSelectionCreateManyArtistInputEnvelope = {
+    data: ArtistSelectionCreateManyArtistInput | ArtistSelectionCreateManyArtistInput[]
     skipDuplicates?: boolean
   }
 
@@ -17529,6 +20520,22 @@ export namespace Prisma {
     data: XOR<ArtistMessageUpdateManyMutationInput, ArtistMessageUncheckedUpdateManyWithoutArtistInput>
   }
 
+  export type ArtistSelectionUpsertWithWhereUniqueWithoutArtistInput = {
+    where: ArtistSelectionWhereUniqueInput
+    update: XOR<ArtistSelectionUpdateWithoutArtistInput, ArtistSelectionUncheckedUpdateWithoutArtistInput>
+    create: XOR<ArtistSelectionCreateWithoutArtistInput, ArtistSelectionUncheckedCreateWithoutArtistInput>
+  }
+
+  export type ArtistSelectionUpdateWithWhereUniqueWithoutArtistInput = {
+    where: ArtistSelectionWhereUniqueInput
+    data: XOR<ArtistSelectionUpdateWithoutArtistInput, ArtistSelectionUncheckedUpdateWithoutArtistInput>
+  }
+
+  export type ArtistSelectionUpdateManyWithWhereWithoutArtistInput = {
+    where: ArtistSelectionScalarWhereInput
+    data: XOR<ArtistSelectionUpdateManyMutationInput, ArtistSelectionUncheckedUpdateManyWithoutArtistInput>
+  }
+
   export type FandomCreateWithoutPostsInput = {
     id?: string
     name: string
@@ -17571,6 +20578,8 @@ export namespace Prisma {
     payments?: PaymentCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutReporterInput
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPostsInput = {
@@ -17586,6 +20595,8 @@ export namespace Prisma {
     payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutReporterInput
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionUncheckedCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPostsInput = {
@@ -17676,6 +20687,8 @@ export namespace Prisma {
     payments?: PaymentUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutReporterNestedInput
     moderationActions?: ModerationActionUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPostsInput = {
@@ -17691,6 +20704,8 @@ export namespace Prisma {
     payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutReporterNestedInput
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUncheckedUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CommunityCommentUpsertWithWhereUniqueWithoutPostInput = {
@@ -17751,6 +20766,8 @@ export namespace Prisma {
     payments?: PaymentCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutReporterInput
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCommentsInput = {
@@ -17766,6 +20783,8 @@ export namespace Prisma {
     payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutReporterInput
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionUncheckedCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCommentsInput = {
@@ -17832,6 +20851,8 @@ export namespace Prisma {
     payments?: PaymentUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutReporterNestedInput
     moderationActions?: ModerationActionUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommentsInput = {
@@ -17847,6 +20868,8 @@ export namespace Prisma {
     payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutReporterNestedInput
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUncheckedUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type FandomCreateWithoutMessagesInput = {
@@ -17885,6 +20908,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     fandom: FandomCreateNestedOneWithoutArtistsInput
+    selectedByUsers?: ArtistSelectionCreateNestedManyWithoutArtistInput
   }
 
   export type ArtistUncheckedCreateWithoutMessagesInput = {
@@ -17894,11 +20918,36 @@ export namespace Prisma {
     profileImageUrl?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    selectedByUsers?: ArtistSelectionUncheckedCreateNestedManyWithoutArtistInput
   }
 
   export type ArtistCreateOrConnectWithoutMessagesInput = {
     where: ArtistWhereUniqueInput
     create: XOR<ArtistCreateWithoutMessagesInput, ArtistUncheckedCreateWithoutMessagesInput>
+  }
+
+  export type MessageRecipientCreateWithoutMessageInput = {
+    id?: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+    user: UserCreateNestedOneWithoutMessageRecipientsInput
+  }
+
+  export type MessageRecipientUncheckedCreateWithoutMessageInput = {
+    id?: string
+    userId: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+  }
+
+  export type MessageRecipientCreateOrConnectWithoutMessageInput = {
+    where: MessageRecipientWhereUniqueInput
+    create: XOR<MessageRecipientCreateWithoutMessageInput, MessageRecipientUncheckedCreateWithoutMessageInput>
+  }
+
+  export type MessageRecipientCreateManyMessageInputEnvelope = {
+    data: MessageRecipientCreateManyMessageInput | MessageRecipientCreateManyMessageInput[]
+    skipDuplicates?: boolean
   }
 
   export type FandomUpsertWithoutMessagesInput = {
@@ -17954,6 +21003,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fandom?: FandomUpdateOneRequiredWithoutArtistsNestedInput
+    selectedByUsers?: ArtistSelectionUpdateManyWithoutArtistNestedInput
   }
 
   export type ArtistUncheckedUpdateWithoutMessagesInput = {
@@ -17963,6 +21013,23 @@ export namespace Prisma {
     profileImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    selectedByUsers?: ArtistSelectionUncheckedUpdateManyWithoutArtistNestedInput
+  }
+
+  export type MessageRecipientUpsertWithWhereUniqueWithoutMessageInput = {
+    where: MessageRecipientWhereUniqueInput
+    update: XOR<MessageRecipientUpdateWithoutMessageInput, MessageRecipientUncheckedUpdateWithoutMessageInput>
+    create: XOR<MessageRecipientCreateWithoutMessageInput, MessageRecipientUncheckedCreateWithoutMessageInput>
+  }
+
+  export type MessageRecipientUpdateWithWhereUniqueWithoutMessageInput = {
+    where: MessageRecipientWhereUniqueInput
+    data: XOR<MessageRecipientUpdateWithoutMessageInput, MessageRecipientUncheckedUpdateWithoutMessageInput>
+  }
+
+  export type MessageRecipientUpdateManyWithWhereWithoutMessageInput = {
+    where: MessageRecipientScalarWhereInput
+    data: XOR<MessageRecipientUpdateManyMutationInput, MessageRecipientUncheckedUpdateManyWithoutMessageInput>
   }
 
   export type FandomCreateWithoutPlansInput = {
@@ -18090,6 +21157,8 @@ export namespace Prisma {
     payments?: PaymentCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutReporterInput
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSubscriptionsInput = {
@@ -18105,6 +21174,8 @@ export namespace Prisma {
     payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutReporterInput
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionUncheckedCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSubscriptionsInput = {
@@ -18191,6 +21262,8 @@ export namespace Prisma {
     payments?: PaymentUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutReporterNestedInput
     moderationActions?: ModerationActionUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSubscriptionsInput = {
@@ -18206,6 +21279,8 @@ export namespace Prisma {
     payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutReporterNestedInput
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUncheckedUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MembershipPlanUpsertWithoutSubscriptionsInput = {
@@ -18268,6 +21343,8 @@ export namespace Prisma {
     subscriptions?: SubscriptionCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutReporterInput
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPaymentsInput = {
@@ -18283,6 +21360,8 @@ export namespace Prisma {
     subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutReporterInput
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionUncheckedCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPaymentsInput = {
@@ -18341,6 +21420,8 @@ export namespace Prisma {
     subscriptions?: SubscriptionUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutReporterNestedInput
     moderationActions?: ModerationActionUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPaymentsInput = {
@@ -18356,6 +21437,8 @@ export namespace Prisma {
     subscriptions?: SubscriptionUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutReporterNestedInput
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUncheckedUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SubscriptionUpsertWithoutPaymentsInput = {
@@ -18404,6 +21487,8 @@ export namespace Prisma {
     subscriptions?: SubscriptionCreateNestedManyWithoutUserInput
     payments?: PaymentCreateNestedManyWithoutUserInput
     moderationActions?: ModerationActionCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReportsInput = {
@@ -18419,6 +21504,8 @@ export namespace Prisma {
     subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutUserInput
     payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionUncheckedCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReportsInput = {
@@ -18476,6 +21563,8 @@ export namespace Prisma {
     subscriptions?: SubscriptionUpdateManyWithoutUserNestedInput
     payments?: PaymentUpdateManyWithoutUserNestedInput
     moderationActions?: ModerationActionUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReportsInput = {
@@ -18491,6 +21580,8 @@ export namespace Prisma {
     subscriptions?: SubscriptionUncheckedUpdateManyWithoutUserNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUncheckedUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ModerationActionUpsertWithWhereUniqueWithoutReportInput = {
@@ -18547,6 +21638,8 @@ export namespace Prisma {
     subscriptions?: SubscriptionCreateNestedManyWithoutUserInput
     payments?: PaymentCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutReporterInput
+    artistSelections?: ArtistSelectionCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutModerationActionsInput = {
@@ -18562,6 +21655,8 @@ export namespace Prisma {
     subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutUserInput
     payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutReporterInput
+    artistSelections?: ArtistSelectionUncheckedCreateNestedManyWithoutUserInput
+    messageRecipients?: MessageRecipientUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutModerationActionsInput = {
@@ -18624,6 +21719,8 @@ export namespace Prisma {
     subscriptions?: SubscriptionUpdateManyWithoutUserNestedInput
     payments?: PaymentUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutReporterNestedInput
+    artistSelections?: ArtistSelectionUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutModerationActionsInput = {
@@ -18639,6 +21736,284 @@ export namespace Prisma {
     subscriptions?: SubscriptionUncheckedUpdateManyWithoutUserNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutReporterNestedInput
+    artistSelections?: ArtistSelectionUncheckedUpdateManyWithoutUserNestedInput
+    messageRecipients?: MessageRecipientUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutArtistSelectionsInput = {
+    id?: string
+    email: string
+    nickname: string
+    countryCode?: string | null
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    posts?: CommunityPostCreateNestedManyWithoutAuthorInput
+    comments?: CommunityCommentCreateNestedManyWithoutAuthorInput
+    subscriptions?: SubscriptionCreateNestedManyWithoutUserInput
+    payments?: PaymentCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutReporterInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminUserInput
+    messageRecipients?: MessageRecipientCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutArtistSelectionsInput = {
+    id?: string
+    email: string
+    nickname: string
+    countryCode?: string | null
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    posts?: CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+    comments?: CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+    subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutUserInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutReporterInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminUserInput
+    messageRecipients?: MessageRecipientUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutArtistSelectionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutArtistSelectionsInput, UserUncheckedCreateWithoutArtistSelectionsInput>
+  }
+
+  export type ArtistCreateWithoutSelectedByUsersInput = {
+    id?: string
+    displayName: string
+    profileImageUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    fandom: FandomCreateNestedOneWithoutArtistsInput
+    messages?: ArtistMessageCreateNestedManyWithoutArtistInput
+  }
+
+  export type ArtistUncheckedCreateWithoutSelectedByUsersInput = {
+    id?: string
+    fandomId: string
+    displayName: string
+    profileImageUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: ArtistMessageUncheckedCreateNestedManyWithoutArtistInput
+  }
+
+  export type ArtistCreateOrConnectWithoutSelectedByUsersInput = {
+    where: ArtistWhereUniqueInput
+    create: XOR<ArtistCreateWithoutSelectedByUsersInput, ArtistUncheckedCreateWithoutSelectedByUsersInput>
+  }
+
+  export type UserUpsertWithoutArtistSelectionsInput = {
+    update: XOR<UserUpdateWithoutArtistSelectionsInput, UserUncheckedUpdateWithoutArtistSelectionsInput>
+    create: XOR<UserCreateWithoutArtistSelectionsInput, UserUncheckedCreateWithoutArtistSelectionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutArtistSelectionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutArtistSelectionsInput, UserUncheckedUpdateWithoutArtistSelectionsInput>
+  }
+
+  export type UserUpdateWithoutArtistSelectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    nickname?: StringFieldUpdateOperationsInput | string
+    countryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    posts?: CommunityPostUpdateManyWithoutAuthorNestedInput
+    comments?: CommunityCommentUpdateManyWithoutAuthorNestedInput
+    subscriptions?: SubscriptionUpdateManyWithoutUserNestedInput
+    payments?: PaymentUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutReporterNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminUserNestedInput
+    messageRecipients?: MessageRecipientUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutArtistSelectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    nickname?: StringFieldUpdateOperationsInput | string
+    countryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    posts?: CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+    comments?: CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+    subscriptions?: SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutReporterNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminUserNestedInput
+    messageRecipients?: MessageRecipientUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ArtistUpsertWithoutSelectedByUsersInput = {
+    update: XOR<ArtistUpdateWithoutSelectedByUsersInput, ArtistUncheckedUpdateWithoutSelectedByUsersInput>
+    create: XOR<ArtistCreateWithoutSelectedByUsersInput, ArtistUncheckedCreateWithoutSelectedByUsersInput>
+    where?: ArtistWhereInput
+  }
+
+  export type ArtistUpdateToOneWithWhereWithoutSelectedByUsersInput = {
+    where?: ArtistWhereInput
+    data: XOR<ArtistUpdateWithoutSelectedByUsersInput, ArtistUncheckedUpdateWithoutSelectedByUsersInput>
+  }
+
+  export type ArtistUpdateWithoutSelectedByUsersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    profileImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fandom?: FandomUpdateOneRequiredWithoutArtistsNestedInput
+    messages?: ArtistMessageUpdateManyWithoutArtistNestedInput
+  }
+
+  export type ArtistUncheckedUpdateWithoutSelectedByUsersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fandomId?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    profileImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: ArtistMessageUncheckedUpdateManyWithoutArtistNestedInput
+  }
+
+  export type ArtistMessageCreateWithoutRecipientsInput = {
+    id?: string
+    title: string
+    body: string
+    sentAt?: Date | string
+    fandom: FandomCreateNestedOneWithoutMessagesInput
+    artist: ArtistCreateNestedOneWithoutMessagesInput
+  }
+
+  export type ArtistMessageUncheckedCreateWithoutRecipientsInput = {
+    id?: string
+    fandomId: string
+    artistId: string
+    title: string
+    body: string
+    sentAt?: Date | string
+  }
+
+  export type ArtistMessageCreateOrConnectWithoutRecipientsInput = {
+    where: ArtistMessageWhereUniqueInput
+    create: XOR<ArtistMessageCreateWithoutRecipientsInput, ArtistMessageUncheckedCreateWithoutRecipientsInput>
+  }
+
+  export type UserCreateWithoutMessageRecipientsInput = {
+    id?: string
+    email: string
+    nickname: string
+    countryCode?: string | null
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    posts?: CommunityPostCreateNestedManyWithoutAuthorInput
+    comments?: CommunityCommentCreateNestedManyWithoutAuthorInput
+    subscriptions?: SubscriptionCreateNestedManyWithoutUserInput
+    payments?: PaymentCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutReporterInput
+    moderationActions?: ModerationActionCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutMessageRecipientsInput = {
+    id?: string
+    email: string
+    nickname: string
+    countryCode?: string | null
+    role?: $Enums.UserRole
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    posts?: CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+    comments?: CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+    subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutUserInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutReporterInput
+    moderationActions?: ModerationActionUncheckedCreateNestedManyWithoutAdminUserInput
+    artistSelections?: ArtistSelectionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutMessageRecipientsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMessageRecipientsInput, UserUncheckedCreateWithoutMessageRecipientsInput>
+  }
+
+  export type ArtistMessageUpsertWithoutRecipientsInput = {
+    update: XOR<ArtistMessageUpdateWithoutRecipientsInput, ArtistMessageUncheckedUpdateWithoutRecipientsInput>
+    create: XOR<ArtistMessageCreateWithoutRecipientsInput, ArtistMessageUncheckedCreateWithoutRecipientsInput>
+    where?: ArtistMessageWhereInput
+  }
+
+  export type ArtistMessageUpdateToOneWithWhereWithoutRecipientsInput = {
+    where?: ArtistMessageWhereInput
+    data: XOR<ArtistMessageUpdateWithoutRecipientsInput, ArtistMessageUncheckedUpdateWithoutRecipientsInput>
+  }
+
+  export type ArtistMessageUpdateWithoutRecipientsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fandom?: FandomUpdateOneRequiredWithoutMessagesNestedInput
+    artist?: ArtistUpdateOneRequiredWithoutMessagesNestedInput
+  }
+
+  export type ArtistMessageUncheckedUpdateWithoutRecipientsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fandomId?: StringFieldUpdateOperationsInput | string
+    artistId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUpsertWithoutMessageRecipientsInput = {
+    update: XOR<UserUpdateWithoutMessageRecipientsInput, UserUncheckedUpdateWithoutMessageRecipientsInput>
+    create: XOR<UserCreateWithoutMessageRecipientsInput, UserUncheckedCreateWithoutMessageRecipientsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMessageRecipientsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMessageRecipientsInput, UserUncheckedUpdateWithoutMessageRecipientsInput>
+  }
+
+  export type UserUpdateWithoutMessageRecipientsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    nickname?: StringFieldUpdateOperationsInput | string
+    countryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    posts?: CommunityPostUpdateManyWithoutAuthorNestedInput
+    comments?: CommunityCommentUpdateManyWithoutAuthorNestedInput
+    subscriptions?: SubscriptionUpdateManyWithoutUserNestedInput
+    payments?: PaymentUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutReporterNestedInput
+    moderationActions?: ModerationActionUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMessageRecipientsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    nickname?: StringFieldUpdateOperationsInput | string
+    countryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    posts?: CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+    comments?: CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+    subscriptions?: SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutReporterNestedInput
+    moderationActions?: ModerationActionUncheckedUpdateManyWithoutAdminUserNestedInput
+    artistSelections?: ArtistSelectionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ArtistCreateManyFandomInput = {
@@ -18684,6 +22059,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     messages?: ArtistMessageUpdateManyWithoutArtistNestedInput
+    selectedByUsers?: ArtistSelectionUpdateManyWithoutArtistNestedInput
   }
 
   export type ArtistUncheckedUpdateWithoutFandomInput = {
@@ -18693,6 +22069,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     messages?: ArtistMessageUncheckedUpdateManyWithoutArtistNestedInput
+    selectedByUsers?: ArtistSelectionUncheckedUpdateManyWithoutArtistNestedInput
   }
 
   export type ArtistUncheckedUpdateManyWithoutFandomInput = {
@@ -18773,6 +22150,7 @@ export namespace Prisma {
     body?: StringFieldUpdateOperationsInput | string
     sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
     artist?: ArtistUpdateOneRequiredWithoutMessagesNestedInput
+    recipients?: MessageRecipientUpdateManyWithoutMessageNestedInput
   }
 
   export type ArtistMessageUncheckedUpdateWithoutFandomInput = {
@@ -18781,6 +22159,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recipients?: MessageRecipientUncheckedUpdateManyWithoutMessageNestedInput
   }
 
   export type ArtistMessageUncheckedUpdateManyWithoutFandomInput = {
@@ -18844,6 +22223,21 @@ export namespace Prisma {
     actionType: $Enums.ModerationActionType
     note?: string | null
     createdAt?: Date | string
+  }
+
+  export type ArtistSelectionCreateManyUserInput = {
+    id?: string
+    artistId: string
+    active?: boolean
+    selectedAt?: Date | string
+    endedAt?: Date | string | null
+  }
+
+  export type MessageRecipientCreateManyUserInput = {
+    id?: string
+    messageId: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
   }
 
   export type CommunityPostUpdateWithoutAuthorInput = {
@@ -19017,6 +22411,51 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ArtistSelectionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    artist?: ArtistUpdateOneRequiredWithoutSelectedByUsersNestedInput
+  }
+
+  export type ArtistSelectionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    artistId?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ArtistSelectionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    artistId?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MessageRecipientUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    message?: ArtistMessageUpdateOneRequiredWithoutRecipientsNestedInput
+  }
+
+  export type MessageRecipientUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MessageRecipientUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type ArtistMessageCreateManyArtistInput = {
     id?: string
     fandomId: string
@@ -19025,12 +22464,21 @@ export namespace Prisma {
     sentAt?: Date | string
   }
 
+  export type ArtistSelectionCreateManyArtistInput = {
+    id?: string
+    userId: string
+    active?: boolean
+    selectedAt?: Date | string
+    endedAt?: Date | string | null
+  }
+
   export type ArtistMessageUpdateWithoutArtistInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
     fandom?: FandomUpdateOneRequiredWithoutMessagesNestedInput
+    recipients?: MessageRecipientUpdateManyWithoutMessageNestedInput
   }
 
   export type ArtistMessageUncheckedUpdateWithoutArtistInput = {
@@ -19039,6 +22487,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recipients?: MessageRecipientUncheckedUpdateManyWithoutMessageNestedInput
   }
 
   export type ArtistMessageUncheckedUpdateManyWithoutArtistInput = {
@@ -19047,6 +22496,30 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArtistSelectionUpdateWithoutArtistInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneRequiredWithoutArtistSelectionsNestedInput
+  }
+
+  export type ArtistSelectionUncheckedUpdateWithoutArtistInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ArtistSelectionUncheckedUpdateManyWithoutArtistInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    selectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type CommunityCommentCreateManyPostInput = {
@@ -19075,6 +22548,34 @@ export namespace Prisma {
     authorUserId?: StringFieldUpdateOperationsInput | string
     body?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MessageRecipientCreateManyMessageInput = {
+    id?: string
+    userId: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+  }
+
+  export type MessageRecipientUpdateWithoutMessageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneRequiredWithoutMessageRecipientsNestedInput
+  }
+
+  export type MessageRecipientUncheckedUpdateWithoutMessageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MessageRecipientUncheckedUpdateManyWithoutMessageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type SubscriptionCreateManyMembershipPlanInput = {
@@ -19213,6 +22714,10 @@ export namespace Prisma {
      */
     export type CommunityPostCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CommunityPostCountOutputTypeDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use ArtistMessageCountOutputTypeDefaultArgs instead
+     */
+    export type ArtistMessageCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ArtistMessageCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use MembershipPlanCountOutputTypeDefaultArgs instead
      */
     export type MembershipPlanCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MembershipPlanCountOutputTypeDefaultArgs<ExtArgs>
@@ -19268,6 +22773,14 @@ export namespace Prisma {
      * @deprecated Use ModerationActionDefaultArgs instead
      */
     export type ModerationActionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ModerationActionDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ArtistSelectionDefaultArgs instead
+     */
+    export type ArtistSelectionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ArtistSelectionDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use MessageRecipientDefaultArgs instead
+     */
+    export type MessageRecipientArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MessageRecipientDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

@@ -20,6 +20,51 @@
 - commerce-integration: 외부 샵 연동 API
 - admin: 운영/모더레이션/감사로그
 
+### 2-1) 메시지 도메인 모듈 경계 (구현 반영)
+- entitlement 모듈
+	- 책임: 월 구독 상태, 아티스트 선택 슬롯, 수신 권한 판단
+	- 대표 기능: `getSummary`, `selectArtist`, `hasMessageEntitlement`, `listEntitledUsersForArtist`
+- chat-write 모듈
+	- 책임: 아티스트 메시지 작성/발송, 발송 시점 수신자 스냅샷 고정
+	- 의존: entitlement 모듈
+	- 대표 기능: `createMessage`, `publishNow`
+- chat-read 모듈
+	- 책임: 팬 인박스 조회, 읽음 처리, 미열람 카운트
+	- 대표 기능: `getInbox`, `markAsRead`, `unreadCount`
+
+권장 원칙:
+- 쓰기/읽기 경로 분리 (CQRS-lite)
+- entitlement는 정책과 권한 판단의 단일 소스
+- publish 시점 스냅샷으로 수신 대상 고정
+
+현재 코드 파일 맵:
+- `apps/api/src/modules/entitlement`
+	- `entitlement.module.ts`, `entitlement.controller.ts`, `entitlement.service.ts`, **`entitlement.repository.ts`**
+	- `dto/select-artist.dto.ts`, `dto/unselect-artist.dto.ts`, `dto/entitlement-summary.dto.ts`
+	- 쿼리 CRUD: `getActiveSubscription`, `getSelectedArtists`, `selectArtist`, `unselectArtist`, `getEntitledUsers`, `getSummary`
+- `apps/api/src/modules/chat-write`
+	- `chat-write.module.ts`, `chat-write.controller.ts`, `chat-write.service.ts`, **`chat-write.repository.ts`**
+	- `dto/create-artist-message.dto.ts`, `dto/publish-artist-message.dto.ts`
+	- 쿼리 CRUD: `createMessage`, `getMessageById`, `createMessageRecipients`, `getMessageRecipientCount`
+- `apps/api/src/modules/chat-read`
+	- `chat-read.module.ts`, `chat-read.controller.ts`, `chat-read.service.ts`, **`chat-read.repository.ts`**
+	- `dto/list-inbox-query.dto.ts`, `dto/mark-as-read.dto.ts`
+	- 쿼리 CRUD: `getInbox`, `getMessageDetail`, `markAsRead`, `getUnreadCount`
+- **`apps/api/src/prisma.service.ts`**: PrismaClient 통합 서비스
+
+초기 API 소유권:
+- entitlement
+	- `GET /entitlement/summary`
+	- `POST /entitlement/select-artist`
+	- `DELETE /entitlement/select-artist`
+- chat-write
+	- `POST /chat-write/messages`
+	- `POST /chat-write/messages/publish`
+- chat-read
+	- `GET /chat-read/inbox`
+	- `PATCH /chat-read/messages/read`
+	- `GET /chat-read/unread-count`
+
 ## 3) 데이터/인프라
 - DB: PostgreSQL
 - Cache/Queue: Redis + BullMQ

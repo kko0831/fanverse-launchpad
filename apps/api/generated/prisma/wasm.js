@@ -230,6 +230,23 @@ exports.Prisma.ModerationActionScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.ArtistSelectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  artistId: 'artistId',
+  active: 'active',
+  selectedAt: 'selectedAt',
+  endedAt: 'endedAt'
+};
+
+exports.Prisma.MessageRecipientScalarFieldEnum = {
+  id: 'id',
+  messageId: 'messageId',
+  userId: 'userId',
+  deliveredAt: 'deliveredAt',
+  readAt: 'readAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -290,7 +307,9 @@ exports.Prisma.ModelName = {
   Subscription: 'Subscription',
   Payment: 'Payment',
   Report: 'Report',
-  ModerationAction: 'ModerationAction'
+  ModerationAction: 'ModerationAction',
+  ArtistSelection: 'ArtistSelection',
+  MessageRecipient: 'MessageRecipient'
 };
 
 /**
