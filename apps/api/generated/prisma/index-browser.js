@@ -247,6 +247,150 @@ exports.Prisma.MessageRecipientScalarFieldEnum = {
   readAt: 'readAt'
 };
 
+exports.Prisma.AuthAccountScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  providerAccountId: 'providerAccountId',
+  passwordHash: 'passwordHash',
+  accessTokenHash: 'accessTokenHash',
+  refreshTokenHash: 'refreshTokenHash',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  refreshToken: 'refreshToken',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.UserProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  profileImageUrl: 'profileImageUrl',
+  bio: 'bio',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ArtistPageScalarFieldEnum = {
+  id: 'id',
+  artistId: 'artistId',
+  title: 'title',
+  description: 'description',
+  status: 'status',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ArtistContentScalarFieldEnum = {
+  id: 'id',
+  artistId: 'artistId',
+  contentType: 'contentType',
+  title: 'title',
+  body: 'body',
+  mediaUrls: 'mediaUrls',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ArtistPostScalarFieldEnum = {
+  id: 'id',
+  artistId: 'artistId',
+  authorType: 'authorType',
+  authorUserId: 'authorUserId',
+  body: 'body',
+  likeCount: 'likeCount',
+  commentCount: 'commentCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PostCommentScalarFieldEnum = {
+  id: 'id',
+  postId: 'postId',
+  authorUserId: 'authorUserId',
+  body: 'body',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PostReactionScalarFieldEnum = {
+  id: 'id',
+  postId: 'postId',
+  userId: 'userId',
+  reactionType: 'reactionType',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.EventPostScalarFieldEnum = {
+  id: 'id',
+  artistId: 'artistId',
+  eventType: 'eventType',
+  title: 'title',
+  body: 'body',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.EventParticipantScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  userId: 'userId',
+  status: 'status',
+  appliedAt: 'appliedAt'
+};
+
+exports.Prisma.NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  notificationType: 'notificationType',
+  title: 'title',
+  body: 'body',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.DirectMessageScalarFieldEnum = {
+  id: 'id',
+  senderUserId: 'senderUserId',
+  receiverUserId: 'receiverUserId',
+  body: 'body',
+  sentAt: 'sentAt',
+  readAt: 'readAt'
+};
+
+exports.Prisma.ProductScalarFieldEnum = {
+  id: 'id',
+  artistId: 'artistId',
+  productType: 'productType',
+  name: 'name',
+  price: 'price',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OrderScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  orderStatus: 'orderStatus',
+  totalAmount: 'totalAmount',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OrderItemScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  productId: 'productId',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -309,7 +453,22 @@ exports.Prisma.ModelName = {
   Report: 'Report',
   ModerationAction: 'ModerationAction',
   ArtistSelection: 'ArtistSelection',
-  MessageRecipient: 'MessageRecipient'
+  MessageRecipient: 'MessageRecipient',
+  AuthAccount: 'AuthAccount',
+  Session: 'Session',
+  UserProfile: 'UserProfile',
+  ArtistPage: 'ArtistPage',
+  ArtistContent: 'ArtistContent',
+  ArtistPost: 'ArtistPost',
+  PostComment: 'PostComment',
+  PostReaction: 'PostReaction',
+  EventPost: 'EventPost',
+  EventParticipant: 'EventParticipant',
+  Notification: 'Notification',
+  DirectMessage: 'DirectMessage',
+  Product: 'Product',
+  Order: 'Order',
+  OrderItem: 'OrderItem'
 };
 
 /**
