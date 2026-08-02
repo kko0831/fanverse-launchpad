@@ -1,3 +1,13 @@
-export default function CommunityDetailPage({ params }: { params: { postId: string } }) {
-  return <main style={{ padding: 24 }}>Post Detail: {params.postId}</main>;
+import { redirect } from "next/navigation";
+
+interface CommunityPostRedirectPageProps {
+  params: {
+    postId: string;
+  };
+}
+
+export default function CommunityPostRedirectPage({
+  params,
+}: CommunityPostRedirectPageProps) {
+  redirect(`/fan/community/${params.postId}`);
 }

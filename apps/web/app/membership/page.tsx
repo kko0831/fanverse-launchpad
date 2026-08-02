@@ -1,3 +1,5 @@
-export default function MembershipPage() {
-  return <main style={{ padding: 24 }}>Membership Plan / Checkout Redirect</main>;
+import { redirect } from "next/navigation";
+
+export default function MembershipRedirectPage() {
+  redirect("/fan/membership");
 }

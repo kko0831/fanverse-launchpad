@@ -1,3 +1,5 @@
-export default function MessagesPage() {
-  return <main style={{ padding: 24 }}>Artist Message Inbox</main>;
+import { redirect } from "next/navigation";
+
+export default function MessagesRedirectPage() {
+  redirect("/fan/messages");
 }

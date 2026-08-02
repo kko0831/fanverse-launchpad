@@ -161,6 +161,226 @@ MVP 제외 항목:
 - packages/ui: 공통 UI 프리미티브
 - packages/config: 공유 설정
 
+## 역할별 웹 라우팅/보호 가이드
+
+### 1) 로그인 페이지 분리 구조 (admin / fan)
+
+현재 저장소 기준 실제 로그인 진입점:
+
+- 팬 로그인: `apps/web/app/login/page.tsx`
+- 팬 회원가입: `apps/web/app/signup/page.tsx`
+- 관리자 로그인: `apps/admin/app/login/page.tsx`
+
+권장 원칙:
+
+- 팬/아티스트는 `apps/web`에서 공통 인증 후 role로 분기
+- 운영자는 `apps/admin`에서 별도 로그인
+- 관리자 계정은 공개 회원가입을 두지 않고 초대/시드 기반으로 생성
+
+### 2) 실제 라우트 맵 (현재 파일 기준)
+
+팬 웹 (`apps/web/app`):
+
+- `/` -> `page.tsx`
+- `/login` -> `login/page.tsx`
+- `/signup` -> `signup/page.tsx`
+- `/feed` -> `feed/page.tsx`
+- `/community` -> `community/page.tsx`
+- `/community/new` -> `community/new/page.tsx`
+- `/community/[postId]` -> `community/[postId]/page.tsx`
+- `/messages` -> `messages/page.tsx`
+- `/messages/[messageId]` -> `messages/[messageId]/page.tsx`
+- `/membership` -> `membership/page.tsx`
+- `/membership/status` -> `membership/status/page.tsx`
+- `/me` -> `me/page.tsx`
+- `/me/notifications` -> `me/notifications/page.tsx`
+
+관리자 웹 (`apps/admin/app`):
+
+- `/` -> `page.tsx`
+- `/login` -> `login/page.tsx`
+- `/dashboard` -> `dashboard/page.tsx`
+- `/content` -> `content/page.tsx`
+- `/moderation` -> `moderation/page.tsx`
+- `/membership` -> `membership/page.tsx`
+
+### 3) middleware 기반 role 리다이렉트 플로우
+
+현재 적용 파일:
+
+- 팬 웹 middleware: `apps/web/middleware.ts`
+- 관리자 웹 middleware: `apps/admin/middleware.ts`
+
+사용 쿠키:
+
+- `fanverse_refresh_token` (httpOnly, 인증 여부 판단)
+- `fanverse_role` (`ADMIN` / `ARTIST` / `FAN`)
+
+발급 지점:
+
+- `apps/api/src/modules/auth/auth.controller.ts`
+	- 로그인/회원가입/리프레시 성공 시 refresh_token 쿠키 발급
+	- role 쿠키 발급
+	- 로그아웃/토큰 오류 시 쿠키 정리
+
+리다이렉트 규칙:
+
+1. `apps/web/middleware.ts`
+- 공개 경로: `/`, `/login`, `/signup`
+- 비공개 경로에서 refresh_token 없으면 `/login?next=...`로 이동
+- role이 `ADMIN`이면 팬 웹 보호 경로 접근 시 `/`로 이동
+
+2. `apps/admin/middleware.ts`
+- 보호 경로: `/dashboard`, `/content`, `/moderation`, `/membership`
+- refresh_token 없으면 `/login`으로 이동
+- role이 `ADMIN`이 아니면 `/login`으로 이동
+
+권장 보완:
+
+- middleware는 1차 게이트로만 사용
+- 최종 권한 검증은 API Guard/서버 로직에서 role을 재검증
+
+### 4) 로그인 후 role 분기 기준 (권장)
+
+1. `ADMIN` -> `apps/admin`의 `/dashboard`
+2. `ARTIST` -> `apps/web`의 아티스트 허브 라우트 (추가 예정)
+3. `FAN` -> `/feed` 또는 온보딩 후 라우트
+
+초기에는 팬/아티스트를 하나의 `apps/web`에서 운영하고, 아티스트 운영 기능이 커질 때 별도 앱(`apps/artist`) 분리를 검토합니다.
+
+### 5) pnpm EPERM 회피용 재시도 절차 (Windows)
+
+`ERR_PNPM_LINKING_FAILED` / `EPERM: operation not permitted, lstat ...` 발생 시:
+
+1. 실행 중 프로세스 종료
+
+```bash
+# dev 서버/타입체크/에디터 내 터미널 실행 중 작업 종료
+# (필요 시 작업 관리자에서 node.exe 프로세스 정리)
+```
+
+2. 웹 앱 경로에서 단일 패키지 재설치
+
+```bash
+cd apps/web
+pnpm add @tanstack/react-query
+```
+
+3. 실패 시 store 정리 후 재설치
+
+```bash
+pnpm store prune
+pnpm install
+pnpm --filter @fanverse/web add @tanstack/react-query
+```
+
+4. Windows 파일 잠금 이슈 지속 시
+
+```bash
+# VS Code 완전 종료 후 새 터미널에서
+pnpm install
+```
+
+5. 마지막 검증
+
+```bash
+pnpm typecheck
+```
+
+추가 팁:
+
+- OneDrive 동기화 폴더에서 파일 잠금이 잦으면, 프로젝트를 비동기화 경로로 옮기면 안정적입니다.
+- 관리자 권한 터미널 1회 실행이 잠금 문제 완화에 도움이 되는 경우가 있습니다.
+
+## 폴더/라우트 리팩토링 체크리스트
+
+아래 체크리스트는 현재 저장소 상태(`apps/web`, `apps/admin`, `apps/api`)를 기준으로 바로 실행 가능한 순서입니다.
+
+### A. 사전 점검
+
+- [ ] 현재 라우트/파일 목록 동결 (리팩토링 기간 동안 신규 페이지 추가 중지)
+- [ ] 인증 쿠키 이름 확인: `fanverse_refresh_token`, `fanverse_role`
+- [ ] 리팩토링 브랜치 분리 생성 (`refactor/role-routing` 권장)
+- [ ] `pnpm typecheck` 기준선 기록
+
+### B. 로그인 화면 분리 정리
+
+- [ ] 팬 로그인 유지: `apps/web/app/login/page.tsx`
+- [ ] 팬 회원가입 유지: `apps/web/app/signup/page.tsx`
+- [ ] 관리자 로그인 유지/고도화: `apps/admin/app/login/page.tsx`
+- [ ] 관리자 로그인에서 회원가입/소셜 버튼 제거 (운영자 전용 문구 명시)
+- [ ] 팬 로그인은 온보딩 문구/아티스트 선택 동선 노출
+
+### C. 팬 웹 라우트 네임스페이스 정리 (권장)
+
+현재 `apps/web/app` 하위 라우트를 단계적으로 `/fan/*` 네임스페이스로 수렴:
+
+- [ ] `/feed` -> `/fan/feed`
+- [ ] `/community` -> `/fan/community`
+- [ ] `/community/new` -> `/fan/community/new`
+- [ ] `/community/[postId]` -> `/fan/community/[postId]`
+- [ ] `/messages` -> `/fan/messages`
+- [ ] `/messages/[messageId]` -> `/fan/messages/[messageId]`
+- [ ] `/membership` -> `/fan/membership`
+- [ ] `/membership/status` -> `/fan/membership/status`
+- [ ] `/me` -> `/fan/me`
+- [ ] `/me/notifications` -> `/fan/me/notifications`
+- [ ] 기존 경로는 임시 redirect 또는 링크 교체로 점진 이전
+
+### D. 아티스트 전용 라우트 초안 추가
+
+- [ ] `apps/web/app/artist/dashboard/page.tsx` 생성
+- [ ] `apps/web/app/artist/content/page.tsx` 생성
+- [ ] `apps/web/app/artist/messages/page.tsx` 생성
+- [ ] `apps/web/app/artist/schedule/page.tsx` 생성
+- [ ] 아티스트 role 사용자 기본 진입점을 `/artist/dashboard`로 지정
+
+### E. middleware 분기 고도화
+
+- [ ] 팬 웹 middleware 유지: `apps/web/middleware.ts`
+- [ ] 관리자 middleware 유지: `apps/admin/middleware.ts`
+- [ ] 팬 웹에서 `role === ADMIN` 접근 차단 로직 확인
+- [ ] 관리자 웹에서 `role !== ADMIN` 차단 로직 확인
+- [ ] 로그인 페이지 접근 시 role 기반 역리다이렉트 점검
+- [ ] `next` 쿼리 파라미터 유지 여부 점검
+
+### F. 백엔드 응답 계약 정리
+
+- [ ] `POST /auth/email/login` 응답에 `user.role` 포함 확인
+- [ ] `POST /auth/social/login` 응답에 `user.role` 포함 확인
+- [ ] `POST /auth/signup` 응답에 `user.role` 포함 확인
+- [ ] `POST /auth/refresh` 후 role 쿠키 재발급 정책 확인
+- [ ] `POST /auth/logout` 시 refresh/role 쿠키 모두 삭제 확인
+
+### G. 프론트 링크/네비게이션 일괄 수정
+
+- [ ] 랜딩/헤더/사이드바 링크를 신규 네임스페이스로 교체
+- [ ] 하드코딩된 href 문자열 전수 검색 후 수정
+- [ ] role별 기본 홈 버튼 분기 처리
+
+### H. 품질 검증
+
+- [ ] 팬 비로그인 상태에서 보호 경로 접근 시 `/login` 리다이렉트 확인
+- [ ] 관리자 비로그인 상태에서 `/dashboard` 접근 시 `/login` 리다이렉트 확인
+- [ ] FAN 계정으로 관리자 경로 접근 차단 확인
+- [ ] ADMIN 계정으로 팬 보호 경로 접근 차단 확인
+- [ ] ARTIST 계정 로그인 후 아티스트 대시보드 진입 확인
+- [ ] `pnpm typecheck` 통과
+
+### I. 배포 전 정리
+
+- [ ] README 라우트 맵 최신화
+- [ ] 변경된 경로 목록을 PR 본문에 첨부
+- [ ] 기존 경로 제거 시점(redirect 종료일) 명시
+- [ ] QA 체크 결과(역할별) 기록
+
+### J. 권장 커밋 분리 단위
+
+- [ ] 1차: 라우트 파일 이동/생성
+- [ ] 2차: middleware/role 분기 반영
+- [ ] 3차: 링크/내비게이션 교체
+- [ ] 4차: README/문서 업데이트
+
 ## 문서 맵
 - docs/01_product_strategy.md: 제품 전략과 포지셔닝
 - docs/02_mvp_scope.md: MVP 범위 및 기능 우선순위
@@ -240,6 +460,13 @@ MVP 제외 항목:
 pnpm install
 ```
 
+### 앱별 env 로딩 우선순위
+- Next.js 앱(`apps/web`, `apps/admin`)은 `.env.local` 값을 우선 사용합니다.
+- 공통 기본값은 루트 `.env.example`을 기준으로 맞추고, 로컬 실행 값은 각 앱의 `.env.local`에서 관리하세요.
+- 현재 파일:
+	- `apps/web/.env.local`
+	- `apps/admin/.env.local`
+
 ### 2) 전체 개발 서버 실행
 ```bash
 pnpm dev
@@ -252,6 +479,54 @@ pnpm dev:admin
 pnpm dev:api
 pnpm dev:mobile
 ```
+
+### 4) 관리자 계정 1명 seed 생성
+사전 준비: `apps/api/.env`에 아래 값을 추가하세요.
+
+```bash
+ADMIN_SEED_EMAIL=admin@example.com
+ADMIN_SEED_PASSWORD=ChangeMe1234!
+ADMIN_SEED_NICKNAME=super-admin
+```
+
+실행 명령:
+
+```bash
+# 루트에서 실행
+pnpm --filter @fanverse/api run seed:admin
+
+# 또는 apps/api에서 실행
+pnpm run seed:admin
+```
+
+동작 요약:
+- `users`에 이메일 기준 upsert
+- `auth_accounts`에 `provider=email`, `providerAccountId=email`, `passwordHash=bcrypt hash` 저장
+- `user_profiles` 보장 생성
+
+### 5) 생성 검증 쿼리 (DBeaver / SQL)
+```sql
+SELECT
+	u.id,
+	u.email,
+	u.nickname,
+	u.role,
+	a.provider,
+	a."providerAccountId",
+	CASE WHEN a."passwordHash" IS NULL THEN 'N' ELSE 'Y' END AS has_password_hash,
+	p.id AS profile_id
+FROM users u
+LEFT JOIN auth_accounts a ON a.user_id = u.id
+LEFT JOIN user_profiles p ON p.user_id = u.id
+WHERE u.email = 'admin@example.com';
+```
+
+정상 기대값:
+- `role = ADMIN`
+- `provider = email`
+- `provider_account_id = admin@example.com`
+- `has_password_hash = Y`
+- `profile_id`가 NULL이 아님
 
 ## Git/GitHub 초기화 (저장소 없음 기준)
 

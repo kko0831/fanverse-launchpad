@@ -1,7 +1,22 @@
 import { Injectable } from "@nestjs/common";
-import { Prisma } from "@prisma/client";
+import * as fs from "fs";
+import * as path from "path";
 import { PrismaService } from "../../prisma.service";
 import { SignupDto } from "./dto/signup.dto";
+
+const prismaClientCandidates = [
+  path.resolve(__dirname, "..", "..", "..", "generated", "prisma"),
+  path.resolve(__dirname, "..", "..", "generated", "prisma"),
+  path.resolve(__dirname, "..", "generated", "prisma"),
+].filter((candidate) => fs.existsSync(candidate));
+
+if (prismaClientCandidates.length === 0) {
+  throw new Error("Prisma client generation not found for auth repository");
+}
+
+const { Prisma } = require(
+  prismaClientCandidates[0],
+) as typeof import("../../../generated/prisma");
 
 @Injectable()
 export class AuthRepository {
@@ -53,7 +68,7 @@ export class AuthRepository {
   }
 
   async createSignup(dto: SignupDto, passwordHash: string) {
-    return this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+    return this.prisma.$transaction(async (tx: any) => {
       const user = await tx.user.create({
         data: {
           email: dto.email,
@@ -95,7 +110,7 @@ export class AuthRepository {
       return account.user;
     }
 
-    return this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+    return this.prisma.$transaction(async (tx: any) => {
       const user = await tx.user.create({
         data: {
           email: `${provider}_${Date.now()}@social.local`,
@@ -131,5 +146,13 @@ export class AuthRepository {
     return this.prisma.user.findFirst({
       orderBy: { createdAt: "asc" },
     });
+  }
+
+  async hasAdminUser() {
+    const count = await this.prisma.user.count({
+      where: { role: "ADMIN" },
+    });
+
+    return count > 0;
   }
 }

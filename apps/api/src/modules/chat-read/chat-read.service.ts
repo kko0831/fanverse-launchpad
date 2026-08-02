@@ -16,11 +16,13 @@ export class ChatReadService {
 
   async markAsRead(userId: string, messageId: string) {
     const result = await this.chatReadRepository.markAsRead(userId, messageId);
+    const readAt = result.readAt ?? new Date();
+
     return {
       ok: true,
       userId,
       messageId,
-      readAt: result.readAt.toISOString(),
+      readAt: readAt.toISOString(),
     };
   }
 

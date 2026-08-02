@@ -17,9 +17,9 @@ export default function LoginPage() {
     mutationFn: (input: { email: string; password: string }) =>
       loginByEmail(input.email, input.password),
     onSuccess: () => {
-      router.push("/membership");
+      router.push("/fan/membership");
     },
-    onError: (mutationError) => {
+    onError: (mutationError: unknown) => {
       setError(
         mutationError instanceof Error
           ? mutationError.message
@@ -32,9 +32,9 @@ export default function LoginPage() {
     mutationFn: (provider: "google" | "apple" | "kakao") =>
       loginBySocial(provider),
     onSuccess: () => {
-      router.push("/membership");
+      router.push("/fan/membership");
     },
-    onError: (mutationError) => {
+    onError: (mutationError: unknown) => {
       setError(
         mutationError instanceof Error
           ? mutationError.message

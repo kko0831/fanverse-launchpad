@@ -1,3 +1,13 @@
-export default function MessageDetailPage({ params }: { params: { messageId: string } }) {
-  return <main style={{ padding: 24 }}>Message Detail: {params.messageId}</main>;
+import { redirect } from "next/navigation";
+
+interface MessageRedirectPageProps {
+  params: {
+    messageId: string;
+  };
+}
+
+export default function MessageRedirectPage({
+  params,
+}: MessageRedirectPageProps) {
+  redirect(`/fan/messages/${params.messageId}`);
 }

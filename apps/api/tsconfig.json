@@ -8,7 +8,11 @@
     "experimentalDecorators": true,
     "allowSyntheticDefaultImports": true,
     "sourceMap": true,
-    "rootDir": "./src",
+    "rootDir": "src",
+    "baseUrl": ".",
+    "paths": {
+      "@fanverse/types": ["packages/types/src"]
+    },
     "outDir": "./dist",
     "incremental": true
   },

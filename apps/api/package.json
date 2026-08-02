@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "build": "nest build",
-    "start": "node dist/main",
-    "start:dev": "nest start --watch",
+    "start": "pnpm exec tsc -p tsconfig.json --outDir dist2 && node dist2/main.js",
+    "start:dev": "pnpm exec ts-node src/main.ts",
     "prisma:generate": "prisma generate",
     "prisma:migrate:dev": "prisma migrate dev",
     "prisma:studio": "prisma studio",
+    "seed:admin": "ts-node prisma/seed/admin.seed.ts",
+    "prisma:seed": "pnpm run seed:admin",
     "lint": "echo 'No linter configured yet for api'",
     "typecheck": "tsc --noEmit"
   },
@@ -35,5 +37,8 @@
     "prisma": "^5.17.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.5.4"
+  },
+  "prisma": {
+    "seed": "ts-node prisma/seed/admin.seed.ts"
   }
 }

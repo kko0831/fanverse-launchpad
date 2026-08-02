@@ -1,3 +1,5 @@
-export default function CommunityWritePage() {
-  return <main style={{ padding: 24 }}>Write Community Post</main>;
+import { redirect } from "next/navigation";
+
+export default function CommunityWriteRedirectPage() {
+  redirect("/fan/community/new");
 }

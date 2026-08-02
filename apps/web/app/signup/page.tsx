@@ -21,9 +21,9 @@ export default function SignupPage() {
       nickname: string;
     }) => signupByEmail(input.email, input.password, input.nickname),
     onSuccess: () => {
-      router.push("/membership");
+      router.push("/fan/membership");
     },
-    onError: (mutationError) => {
+    onError: (mutationError: unknown) => {
       setError(
         mutationError instanceof Error
           ? mutationError.message
@@ -80,7 +80,7 @@ export default function SignupPage() {
             <label className="grid gap-2 text-sm font-semibold text-ink">
               이메일
               <input
-                className="rounded-2xl border border-line bg-white/90 px-4 py-3 text-base outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
+                className="px-4 py-3 text-base transition border outline-none rounded-2xl border-line bg-white/90 focus:border-accent focus:ring-2 focus:ring-accent/20"
                 type="email"
                 autoComplete="email"
                 placeholder="name@example.com"
@@ -91,7 +91,7 @@ export default function SignupPage() {
             <label className="grid gap-2 text-sm font-semibold text-ink">
               비밀번호
               <input
-                className="rounded-2xl border border-line bg-white/90 px-4 py-3 text-base outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
+                className="px-4 py-3 text-base transition border outline-none rounded-2xl border-line bg-white/90 focus:border-accent focus:ring-2 focus:ring-accent/20"
                 type="password"
                 autoComplete="new-password"
                 placeholder="비밀번호 입력"
@@ -102,7 +102,7 @@ export default function SignupPage() {
             <label className="grid gap-2 text-sm font-semibold text-ink">
               닉네임
               <input
-                className="rounded-2xl border border-line bg-white/90 px-4 py-3 text-base outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
+                className="px-4 py-3 text-base transition border outline-none rounded-2xl border-line bg-white/90 focus:border-accent focus:ring-2 focus:ring-accent/20"
                 type="text"
                 placeholder="닉네임 입력"
                 value={nickname}
@@ -120,7 +120,7 @@ export default function SignupPage() {
             </button>
           </form>
           {error ? (
-            <p className="mb-0 mt-4 rounded-2xl border border-danger/10 bg-danger/5 px-4 py-3 text-sm font-medium text-danger">
+            <p className="px-4 py-3 mt-4 mb-0 text-sm font-medium border rounded-2xl border-danger/10 bg-danger/5 text-danger">
               {error}
             </p>
           ) : null}
@@ -134,7 +134,7 @@ export default function SignupPage() {
             <p className="m-0 text-sm font-semibold uppercase tracking-[0.24em] text-muted">
               New Member Flow
             </p>
-            <h1 className="mb-4 mt-5 text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+            <h1 className="mt-5 mb-4 text-4xl font-semibold leading-tight text-ink sm:text-5xl">
               가입 직후 바로 허브로 들어가는 온보딩
             </h1>
             <p className="max-w-xl text-base leading-8 text-[#59483d]">
@@ -142,8 +142,8 @@ export default function SignupPage() {
               token을 클라이언트에 저장한 뒤 멤버십 선택 화면으로 이동합니다.
             </p>
           </div>
-          <div className="mt-10 grid gap-4">
-            <div className="rounded-3xl border border-line bg-white/75 p-5">
+          <div className="grid gap-4 mt-10">
+            <div className="p-5 border rounded-3xl border-line bg-white/75">
               <p className="m-0 text-xs font-bold uppercase tracking-[0.2em] text-muted">
                 Step 1
               </p>
@@ -151,7 +151,7 @@ export default function SignupPage() {
                 `users`, `auth_accounts`, `user_profiles`가 함께 생성됩니다.
               </p>
             </div>
-            <div className="rounded-3xl border border-line bg-white/75 p-5">
+            <div className="p-5 border rounded-3xl border-line bg-white/75">
               <p className="m-0 text-xs font-bold uppercase tracking-[0.2em] text-muted">
                 Step 2
               </p>
@@ -160,7 +160,7 @@ export default function SignupPage() {
                 storage에 보관됩니다.
               </p>
             </div>
-            <div className="rounded-3xl border border-line bg-white/75 p-5">
+            <div className="p-5 border rounded-3xl border-line bg-white/75">
               <p className="m-0 text-xs font-bold uppercase tracking-[0.2em] text-muted">
                 Step 3
               </p>

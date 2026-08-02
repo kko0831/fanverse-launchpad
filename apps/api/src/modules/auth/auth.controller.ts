@@ -7,6 +7,7 @@ import { SocialLoginDto } from "./dto/social-login.dto";
 import { AuthService } from "./auth.service";
 
 const REFRESH_COOKIE_NAME = "fanverse_refresh_token";
+const ROLE_COOKIE_NAME = "fanverse_role";
 
 function refreshCookieOptions() {
   return {
@@ -18,11 +19,29 @@ function refreshCookieOptions() {
   };
 }
 
+function roleCookieOptions() {
+  return {
+    httpOnly: false,
+    sameSite: "lax" as const,
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 1000 * 60 * 60 * 24 * 30,
+  };
+}
+
 function hasRefreshToken(payload: {
   ok: boolean;
   refreshToken?: string;
+  user?: { role?: string };
 }): payload is { ok: true; refreshToken: string } {
   return payload.ok === true && typeof payload.refreshToken === "string";
+}
+
+function hasUserRole(payload: {
+  ok: boolean;
+  user?: { role?: string } | null;
+}): payload is { ok: true; user: { role: string } } {
+  return payload.ok === true && typeof payload.user?.role === "string";
 }
 
 @Controller("auth")
@@ -41,6 +60,13 @@ export class AuthController {
         result.refreshToken,
         refreshCookieOptions(),
       );
+      if (hasUserRole(result)) {
+        response.cookie(
+          ROLE_COOKIE_NAME,
+          result.user.role,
+          roleCookieOptions(),
+        );
+      }
       const { refreshToken: _refreshToken, ...body } = result;
       return body;
     }
@@ -60,6 +86,13 @@ export class AuthController {
         result.refreshToken,
         refreshCookieOptions(),
       );
+      if (hasUserRole(result)) {
+        response.cookie(
+          ROLE_COOKIE_NAME,
+          result.user.role,
+          roleCookieOptions(),
+        );
+      }
       const { refreshToken: _refreshToken, ...body } = result;
       return body;
     }
@@ -79,6 +112,13 @@ export class AuthController {
         result.refreshToken,
         refreshCookieOptions(),
       );
+      if (hasUserRole(result)) {
+        response.cookie(
+          ROLE_COOKIE_NAME,
+          result.user.role,
+          roleCookieOptions(),
+        );
+      }
       const { refreshToken: _refreshToken, ...body } = result;
       return body;
     }
@@ -106,6 +146,7 @@ export class AuthController {
       return body;
     } else {
       response.clearCookie(REFRESH_COOKIE_NAME, refreshCookieOptions());
+      response.clearCookie(ROLE_COOKIE_NAME, roleCookieOptions());
     }
 
     return result;
@@ -121,6 +162,7 @@ export class AuthController {
       request.cookies?.[REFRESH_COOKIE_NAME] ?? dto.refreshToken,
     );
     response.clearCookie(REFRESH_COOKIE_NAME, refreshCookieOptions());
+    response.clearCookie(ROLE_COOKIE_NAME, roleCookieOptions());
     return result;
   }
 
@@ -128,5 +170,10 @@ export class AuthController {
   me(@Headers("authorization") authorization?: string) {
     const accessToken = authorization?.replace(/^Bearer\s+/i, "");
     return this.authService.getMe(accessToken);
+  }
+
+  @Get("bootstrap-status")
+  bootstrapStatus() {
+    return this.authService.getBootstrapStatus();
   }
 }

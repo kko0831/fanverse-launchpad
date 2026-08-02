@@ -1,3 +1,5 @@
-export default function FeedPage() {
-  return <main style={{ padding: 24 }}>Home Feed (artist posts + community highlights)</main>;
+import { redirect } from "next/navigation";
+
+export default function FeedRedirectPage() {
+  redirect("/fan/feed");
 }

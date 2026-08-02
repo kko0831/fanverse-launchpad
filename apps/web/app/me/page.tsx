@@ -1,3 +1,5 @@
-export default function MyProfilePage() {
-  return <main style={{ padding: 24 }}>My Profile</main>;
+import { redirect } from "next/navigation";
+
+export default function ProfileRedirectPage() {
+  redirect("/fan/me");
 }

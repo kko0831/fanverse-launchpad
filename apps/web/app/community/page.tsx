@@ -1,3 +1,5 @@
-export default function CommunityListPage() {
-  return <main style={{ padding: 24 }}>Community List</main>;
+import { redirect } from "next/navigation";
+
+export default function CommunityRedirectPage() {
+  redirect("/fan/community");
 }

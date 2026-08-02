@@ -1,3 +1,5 @@
-export default function NotificationSettingsPage() {
-  return <main style={{ padding: 24 }}>Notification Settings</main>;
+import { redirect } from "next/navigation";
+
+export default function NotificationRedirectPage() {
+  redirect("/fan/me/notifications");
 }

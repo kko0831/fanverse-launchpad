@@ -14,6 +14,7 @@ type AuthenticatedUser = {
   id: string;
   email: string;
   nickname: string;
+  role: string;
 };
 
 @Injectable()
@@ -91,6 +92,7 @@ export class AuthService {
         id: user.id,
         email: user.email,
         nickname: user.nickname,
+        role: user.role,
       })),
     };
   }
@@ -108,6 +110,7 @@ export class AuthService {
         id: user.id,
         email: user.email,
         nickname: user.nickname,
+        role: user.role,
       })),
     };
   }
@@ -128,6 +131,7 @@ export class AuthService {
       id: user.id,
       email: user.email,
       nickname: user.nickname,
+      role: user.role,
     });
   }
 
@@ -178,6 +182,7 @@ export class AuthService {
       accessToken: this.buildAccessToken(session.userId),
       refreshToken: `${session.id}.${nextRefreshSecret}`,
       refreshTokenExpiresAt: expiresAt,
+      role: null,
     };
   }
 
@@ -203,8 +208,17 @@ export class AuthService {
             id: user.id,
             email: user.email,
             nickname: user.nickname,
+            role: user.role,
           }
         : null,
+    };
+  }
+
+  async getBootstrapStatus() {
+    const hasAdmin = await this.authRepository.hasAdminUser();
+    return {
+      ok: true,
+      hasAdmin,
     };
   }
 }

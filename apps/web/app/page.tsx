@@ -34,14 +34,14 @@ const features = [
 const routes = [
   ["/login", "Login"],
   ["/signup", "Sign Up"],
-  ["/feed", "Home Feed"],
-  ["/community", "Community List"],
-  ["/community/new", "Write Post"],
-  ["/messages", "Artist Message Inbox"],
-  ["/membership", "Membership Plan"],
-  ["/membership/status", "Subscription Status"],
-  ["/me", "My Profile"],
-  ["/me/notifications", "Notification Settings"],
+  ["/fan/feed", "Home Feed"],
+  ["/fan/community", "Community List"],
+  ["/fan/community/new", "Write Post"],
+  ["/fan/messages", "Artist Message Inbox"],
+  ["/fan/membership", "Membership Plan"],
+  ["/fan/membership/status", "Subscription Status"],
+  ["/fan/me", "My Profile"],
+  ["/fan/me/notifications", "Notification Settings"],
 ] as const;
 
 export default function WebHomePage() {
